@@ -63,12 +63,15 @@ async function passageText(book, i) {
 export async function searchLibrary(qv, k = 5, collections = null) {
   if (!VECS || !qv) return [];
   const q8 = qv.map((x) => x * 127), keep = collections ? new Set(BOOKS.filter((b) => collections.includes(b.collection)).map((b) => b.key)) : null;
-  const best = [];
+  const pool = [], wide = k * 8;
   for (let r = 0; r < ROWS.length; r++) {
     if (keep && !keep.has(ROWS[r][0])) continue;
     const s = dot(VECS, q8, r * 384) / 16129;
-    if (best.length < k || s > best[best.length - 1].s) { best.push({ r, s }); best.sort((a, b) => b.s - a.s); if (best.length > k) best.pop(); }
+    if (pool.length < wide || s > pool[pool.length - 1].s) { pool.push({ r, s }); pool.sort((a, b) => b.s - a.s); if (pool.length > wide) pool.pop(); }
   }
+  // at most two passages from any one book, so large books don't crowd out the rest
+  const per = new Map(), best = [];
+  for (const x of pool) { const b = ROWS[x.r][0]; if ((per.get(b) || 0) < 2) { per.set(b, (per.get(b) || 0) + 1); best.push(x); } if (best.length === k) break; }
   const byKey = new Map(BOOKS.map((b) => [b.key, b]));
   return Promise.all(best.map(async ({ r, s }) => ({ book: byKey.get(ROWS[r][0]), i: ROWS[r][1], score: s, text: await passageText(ROWS[r][0], ROWS[r][1]) })));
 }

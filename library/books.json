@@ -1,1 +1,626 @@
-[]
+[
+{
+"key": "pg15474",
+"collection": "Scripture",
+"title": "Mahabharata, vol. 1 (books 1-3)",
+"by": "K. M. Ganguli, 1883-96",
+"source": "https://www.gutenberg.org/ebooks/15474",
+"passages": 1470
+},
+{
+"key": "pg15475",
+"collection": "Scripture",
+"title": "Mahabharata, vol. 2 (books 4-7)",
+"by": "K. M. Ganguli, 1883-96",
+"source": "https://www.gutenberg.org/ebooks/15475",
+"passages": 1164
+},
+{
+"key": "pg15476",
+"collection": "Scripture",
+"title": "Mahabharata, vol. 3 (books 8-12)",
+"by": "K. M. Ganguli, 1883-96",
+"source": "https://www.gutenberg.org/ebooks/15476",
+"passages": 1504
+},
+{
+"key": "pg15477",
+"collection": "Scripture",
+"title": "Mahabharata, vol. 4 (books 13-18)",
+"by": "K. M. Ganguli, 1883-96",
+"source": "https://www.gutenberg.org/ebooks/15477",
+"passages": 886
+},
+{
+"key": "pg61937",
+"collection": "Scripture",
+"title": "Harivamsha",
+"by": "M. N. Dutt, 1897",
+"source": "https://www.gutenberg.org/ebooks/61937",
+"passages": 806
+},
+{
+"key": "pg66208",
+"collection": "Scripture",
+"title": "Vishnu Purana",
+"by": "M. N. Dutt after H. H. Wilson, 1896",
+"source": "https://www.gutenberg.org/ebooks/66208",
+"passages": 431
+},
+{
+"key": "pg7169",
+"collection": "Scripture",
+"title": "Markandeya Purana, books 7-8",
+"by": "F. E. Pargiter",
+"source": "https://www.gutenberg.org/ebooks/7169",
+"passages": 5
+},
+{
+"key": "pg3283",
+"collection": "Scripture",
+"title": "The Upanishads",
+"by": "Swami Paramananda, 1919",
+"source": "https://www.gutenberg.org/ebooks/3283",
+"passages": 82
+},
+{
+"key": "pg2526",
+"collection": "Scripture",
+"title": "Yoga Sutras of Patanjali",
+"by": "Charles Johnston, 1912",
+"source": "https://www.gutenberg.org/ebooks/2526",
+"passages": 139
+},
+{
+"key": "pg16295",
+"collection": "Scripture",
+"title": "Vedanta Sutras with Shankara's commentary",
+"by": "G. Thibaut, 1890",
+"source": "https://www.gutenberg.org/ebooks/16295",
+"passages": 577
+},
+{
+"key": "pg7297",
+"collection": "Scripture",
+"title": "Vedanta Sutras with Ramanuja's commentary",
+"by": "G. Thibaut, 1904",
+"source": "https://www.gutenberg.org/ebooks/7297",
+"passages": 686
+},
+{
+"key": "pg71326",
+"collection": "Scripture",
+"title": "Yoga-Vasishtha, vol. 1",
+"by": "V. L. Mitra, 1891",
+"source": "https://www.gutenberg.org/ebooks/71326",
+"passages": 847
+},
+{
+"key": "pg71063",
+"collection": "Scripture",
+"title": "Yoga-Vasishtha, vol. 2.1",
+"by": "V. L. Mitra, 1891",
+"source": "https://www.gutenberg.org/ebooks/71063",
+"passages": 624
+},
+{
+"key": "pg71064",
+"collection": "Scripture",
+"title": "Yoga-Vasishtha, vol. 2.2",
+"by": "V. L. Mitra, 1891",
+"source": "https://www.gutenberg.org/ebooks/71064",
+"passages": 898
+},
+{
+"key": "pg71095",
+"collection": "Scripture",
+"title": "Yoga-Vasishtha, vol. 3.1",
+"by": "V. L. Mitra, 1891",
+"source": "https://www.gutenberg.org/ebooks/71095",
+"passages": 363
+},
+{
+"key": "pg46531",
+"collection": "Scripture",
+"title": "Yoga-Vasishtha, vol. 3.2",
+"by": "V. L. Mitra, 1891",
+"source": "https://www.gutenberg.org/ebooks/46531",
+"passages": 1125
+},
+{
+"key": "pg71248",
+"collection": "Scripture",
+"title": "Yoga-Vasishtha, vol. 4.1",
+"by": "V. L. Mitra, 1891",
+"source": "https://www.gutenberg.org/ebooks/71248",
+"passages": 892
+},
+{
+"key": "pg71249",
+"collection": "Scripture",
+"title": "Yoga-Vasishtha, vol. 4.2",
+"by": "V. L. Mitra, 1891",
+"source": "https://www.gutenberg.org/ebooks/71249",
+"passages": 940
+},
+{
+"key": "pg57265",
+"collection": "Scripture",
+"title": "Ramayana, vol. 1 (Bala, Ayodhya)",
+"by": "M. N. Dutt, 1891-94",
+"source": "https://www.gutenberg.org/ebooks/57265",
+"passages": 274
+},
+{
+"key": "pg57826",
+"collection": "Scripture",
+"title": "Ramayana, vol. 2 (Aranya, Kishkindha, Sundara)",
+"by": "M. N. Dutt, 1891-94",
+"source": "https://www.gutenberg.org/ebooks/57826",
+"passages": 222
+},
+{
+"key": "pg60188",
+"collection": "Scripture",
+"title": "Ramayana, vol. 3 (Yuddha)",
+"by": "M. N. Dutt, 1891-94",
+"source": "https://www.gutenberg.org/ebooks/60188",
+"passages": 145
+},
+{
+"key": "pg2388",
+"collection": "Scripture",
+"title": "Bhagavad Gita (The Song Celestial)",
+"by": "Edwin Arnold, 1885",
+"source": "https://www.gutenberg.org/ebooks/2388",
+"passages": 81
+},
+{
+"key": "pg21918",
+"collection": "Scripture",
+"title": "Yajnavalkya Dharmashastra (law)",
+"by": "E. Roer and W. A. Montriou, 1859",
+"source": "https://www.gutenberg.org/ebooks/21918",
+"passages": 97
+},
+{
+"key": "pg34125",
+"collection": "Scripture",
+"title": "Sarva-Darshana-Sangraha (the philosophical systems)",
+"by": "E. B. Cowell and A. E. Gough, 1882",
+"source": "https://www.gutenberg.org/ebooks/34125",
+"passages": 416
+},
+{
+"key": "pg7175",
+"collection": "Scripture",
+"title": "Tattva-Muktavali",
+"by": "E. B. Cowell",
+"source": "https://www.gutenberg.org/ebooks/7175",
+"passages": 37
+},
+{
+"key": "pg74050",
+"collection": "Scripture",
+"title": "Prem Sagar (Bhagavata Purana, book 10)",
+"by": "E. B. Eastwick, 1851",
+"source": "https://www.gutenberg.org/ebooks/74050",
+"passages": 462
+},
+{
+"key": "pg25965",
+"collection": "Scripture",
+"title": "Gita Govinda and other poems",
+"by": "Edwin Arnold, 1875",
+"source": "https://www.gutenberg.org/ebooks/25965",
+"passages": 145
+},
+{
+"key": "pg38174",
+"collection": "Scripture",
+"title": "Vidyapati: songs of Radha and Krishna",
+"by": "A. Coomaraswamy and A. Sen, 1915",
+"source": "https://www.gutenberg.org/ebooks/38174",
+"passages": 122
+},
+{
+"key": "pg6519",
+"collection": "Scripture",
+"title": "Songs of Kabir",
+"by": "Rabindranath Tagore, 1915",
+"source": "https://www.gutenberg.org/ebooks/6519",
+"passages": 65
+},
+{
+"key": "pg38016",
+"collection": "Scripture",
+"title": "Chaitanya's life and teachings",
+"by": "J. Sarkar, 1913",
+"source": "https://www.gutenberg.org/ebooks/38016",
+"passages": 323
+},
+{
+"key": "pg40588",
+"collection": "Literature",
+"title": "Katha Sarit Sagara (Ocean of Story)",
+"by": "C. H. Tawney, 1880",
+"source": "https://www.gutenberg.org/ebooks/40588",
+"passages": 1842
+},
+{
+"key": "pg16659",
+"collection": "Literature",
+"title": "Kalidasa: Shakuntala and other works",
+"by": "A. W. Ryder, 1912",
+"source": "https://www.gutenberg.org/ebooks/16659",
+"passages": 300
+},
+{
+"key": "pg31968",
+"collection": "Literature",
+"title": "Kalidasa: The Birth of the War-God",
+"by": "R. T. H. Griffith, 1879",
+"source": "https://www.gutenberg.org/ebooks/31968",
+"passages": 65
+},
+{
+"key": "pg21020",
+"collection": "Literature",
+"title": "The Little Clay Cart (Mrichchhakatika)",
+"by": "A. W. Ryder, 1905",
+"source": "https://www.gutenberg.org/ebooks/21020",
+"passages": 262
+},
+{
+"key": "pg41128",
+"collection": "Literature",
+"title": "Kadambari of Bana",
+"by": "C. M. Ridding, 1896",
+"source": "https://www.gutenberg.org/ebooks/41128",
+"passages": 195
+},
+{
+"key": "pg13268",
+"collection": "Literature",
+"title": "Hitopadesha, Nala and Damayanti, Shakuntala",
+"by": "Edwin Arnold and others",
+"source": "https://www.gutenberg.org/ebooks/13268",
+"passages": 429
+},
+{
+"key": "pg54697",
+"collection": "Literature",
+"title": "Baital Pachchisi (Twenty-five tales of a spirit)",
+"by": "W. B. Barker, 1855",
+"source": "https://www.gutenberg.org/ebooks/54697",
+"passages": 162
+},
+{
+"key": "pg52309",
+"collection": "Literature",
+"title": "Twenty-Two Goblins",
+"by": "A. W. Ryder, 1917",
+"source": "https://www.gutenberg.org/ebooks/52309",
+"passages": 178
+},
+{
+"key": "pg11310",
+"collection": "Literature",
+"title": "Hindu Tales from the Sanskrit",
+"by": "S. M. Mitra, 1919",
+"source": "https://www.gutenberg.org/ebooks/11310",
+"passages": 164
+},
+{
+"key": "pg11938",
+"collection": "Folklore",
+"title": "Folklore of the Santal Parganas",
+"by": "C. H. Bompas, 1909",
+"source": "https://www.gutenberg.org/ebooks/11938",
+"passages": 551
+},
+{
+"key": "pg35060",
+"collection": "Folklore",
+"title": "Santal folk tales",
+"by": "P. O. Bodding, 1925",
+"source": "https://www.gutenberg.org/ebooks/35060",
+"passages": 151
+},
+{
+"key": "pg56144",
+"collection": "Folklore",
+"title": "Folk Lore Notes: Gujarat",
+"by": "A. M. T. Jackson and R. E. Enthoven, 1914",
+"source": "https://www.gutenberg.org/ebooks/56144",
+"passages": 413
+},
+{
+"key": "pg57520",
+"collection": "Folklore",
+"title": "Folk Lore Notes: Konkan",
+"by": "A. M. T. Jackson and R. E. Enthoven, 1914",
+"source": "https://www.gutenberg.org/ebooks/57520",
+"passages": 280
+},
+{
+"key": "pg76982",
+"collection": "Folklore",
+"title": "Folk tales of Sind and Gujarat",
+"by": "C. A. Kincaid, 1925",
+"source": "https://www.gutenberg.org/ebooks/76982",
+"passages": 106
+},
+{
+"key": "pg43681",
+"collection": "Folklore",
+"title": "Popular Religion and Folk-Lore of Northern India, vol. 1",
+"by": "W. Crooke, 1896",
+"source": "https://www.gutenberg.org/ebooks/43681",
+"passages": 351
+},
+{
+"key": "pg43682",
+"collection": "Folklore",
+"title": "Popular Religion and Folk-Lore of Northern India, vol. 2",
+"by": "W. Crooke, 1896",
+"source": "https://www.gutenberg.org/ebooks/43682",
+"passages": 414
+},
+{
+"key": "pg36696",
+"collection": "Folklore",
+"title": "Old Deccan Days",
+"by": "M. Frere, 1868",
+"source": "https://www.gutenberg.org/ebooks/36696",
+"passages": 358
+},
+{
+"key": "pg37002",
+"collection": "Folklore",
+"title": "Tales of the Sun: folklore of southern India",
+"by": "Mrs H. Kingscote, 1890",
+"source": "https://www.gutenberg.org/ebooks/37002",
+"passages": 268
+},
+{
+"key": "pg38488",
+"collection": "Folklore",
+"title": "Folk-Tales of Bengal",
+"by": "Lal Behari Day, 1883",
+"source": "https://www.gutenberg.org/ebooks/38488",
+"passages": 162
+},
+{
+"key": "pg6145",
+"collection": "Folklore",
+"title": "Tales of the Punjab",
+"by": "F. A. Steel, 1894",
+"source": "https://www.gutenberg.org/ebooks/6145",
+"passages": 359
+},
+{
+"key": "pg58816",
+"collection": "Folklore",
+"title": "Simla Village Tales",
+"by": "A. E. Dracott, 1906",
+"source": "https://www.gutenberg.org/ebooks/58816",
+"passages": 190
+},
+{
+"key": "pg59401",
+"collection": "Folklore",
+"title": "Oral tradition from the Indus",
+"by": "J. F. Dames",
+"source": "https://www.gutenberg.org/ebooks/59401",
+"passages": 184
+},
+{
+"key": "pg12956",
+"collection": "Reference",
+"title": "A History of Indian Philosophy, vol. 1",
+"by": "S. Dasgupta, 1922",
+"source": "https://www.gutenberg.org/ebooks/12956",
+"passages": 718
+},
+{
+"key": "pg14499",
+"collection": "Reference",
+"title": "The Religions of India",
+"by": "E. W. Hopkins, 1895",
+"source": "https://www.gutenberg.org/ebooks/14499",
+"passages": 642
+},
+{
+"key": "pg47228",
+"collection": "Reference",
+"title": "Indian Myth and Legend",
+"by": "D. A. Mackenzie, 1913",
+"source": "https://www.gutenberg.org/ebooks/47228",
+"passages": 608
+},
+{
+"key": "pg41563",
+"collection": "Reference",
+"title": "A History of Sanskrit Literature",
+"by": "A. A. Macdonell, 1900",
+"source": "https://www.gutenberg.org/ebooks/41563",
+"passages": 488
+},
+{
+"key": "pg39442",
+"collection": "Reference",
+"title": "A Study of the Bhagavata Purana",
+"by": "Purnendu Narayana Sinha, 1901",
+"source": "https://www.gutenberg.org/ebooks/39442",
+"passages": 627
+},
+{
+"key": "sbe01",
+"collection": "Scripture",
+"title": "Sacred Books of the East 1: Upanishads, part 1",
+"by": "ed. F. Max Muller, 1879-1910 (scanned text)",
+"source": "https://archive.org/search?query=%22sacred+books+of+the+east%22",
+"passages": 1068
+},
+{
+"key": "sbe02",
+"collection": "Scripture",
+"title": "Sacred Books of the East 2: Sacred Laws of the Aryas, part 1 (Apastamba, Gautama)",
+"by": "ed. F. Max Muller, 1879-1910 (scanned text)",
+"source": "https://archive.org/search?query=%22sacred+books+of+the+east%22",
+"passages": 478
+},
+{
+"key": "sbe07",
+"collection": "Scripture",
+"title": "Sacred Books of the East 7: Institutes of Vishnu",
+"by": "ed. F. Max Muller, 1879-1910 (scanned text)",
+"source": "https://archive.org/search?query=%22sacred+books+of+the+east%22",
+"passages": 424
+},
+{
+"key": "sbe08",
+"collection": "Scripture",
+"title": "Sacred Books of the East 8: Bhagavad Gita, Sanatsujatiya, Anugita",
+"by": "ed. F. Max Muller, 1879-1910 (scanned text)",
+"source": "https://archive.org/search?query=%22sacred+books+of+the+east%22",
+"passages": 536
+},
+{
+"key": "sbe12",
+"collection": "Scripture",
+"title": "Sacred Books of the East 12: Shatapatha Brahmana, part 1",
+"by": "ed. F. Max Muller, 1879-1910 (scanned text)",
+"source": "https://archive.org/search?query=%22sacred+books+of+the+east%22",
+"passages": 776
+},
+{
+"key": "sbe14",
+"collection": "Scripture",
+"title": "Sacred Books of the East 14: Sacred Laws of the Aryas, part 2 (Vasishtha, Baudhayana)",
+"by": "ed. F. Max Muller, 1879-1910 (scanned text)",
+"source": "https://archive.org/search?query=%22sacred+books+of+the+east%22",
+"passages": 514
+},
+{
+"key": "sbe15",
+"collection": "Scripture",
+"title": "Sacred Books of the East 15: Upanishads, part 2",
+"by": "ed. F. Max Muller, 1879-1910 (scanned text)",
+"source": "https://archive.org/search?query=%22sacred+books+of+the+east%22",
+"passages": 564
+},
+{
+"key": "sbe25",
+"collection": "Scripture",
+"title": "Sacred Books of the East 25: Laws of Manu",
+"by": "ed. F. Max Muller, 1879-1910 (scanned text)",
+"source": "https://archive.org/search?query=%22sacred+books+of+the+east%22",
+"passages": 860
+},
+{
+"key": "sbe26",
+"collection": "Scripture",
+"title": "Sacred Books of the East 26: Shatapatha Brahmana, part 2",
+"by": "ed. F. Max Muller, 1879-1910 (scanned text)",
+"source": "https://archive.org/search?query=%22sacred+books+of+the+east%22",
+"passages": 724
+},
+{
+"key": "sbe29",
+"collection": "Scripture",
+"title": "Sacred Books of the East 29: Grihya Sutras, part 1",
+"by": "ed. F. Max Muller, 1879-1910 (scanned text)",
+"source": "https://archive.org/search?query=%22sacred+books+of+the+east%22",
+"passages": 516
+},
+{
+"key": "sbe30",
+"collection": "Scripture",
+"title": "Sacred Books of the East 30: Grihya Sutras, part 2",
+"by": "ed. F. Max Muller, 1879-1910 (scanned text)",
+"source": "https://archive.org/search?query=%22sacred+books+of+the+east%22",
+"passages": 407
+},
+{
+"key": "sbe32",
+"collection": "Scripture",
+"title": "Sacred Books of the East 32: Vedic Hymns, part 1 (Maruts)",
+"by": "ed. F. Max Muller, 1879-1910 (scanned text)",
+"source": "https://archive.org/search?query=%22sacred+books+of+the+east%22",
+"passages": 691
+},
+{
+"key": "sbe33",
+"collection": "Scripture",
+"title": "Sacred Books of the East 33: Minor Law Books (Narada, Brihaspati)",
+"by": "ed. F. Max Muller, 1879-1910 (scanned text)",
+"source": "https://archive.org/search?query=%22sacred+books+of+the+east%22",
+"passages": 569
+},
+{
+"key": "sbe34",
+"collection": "Scripture",
+"title": "Sacred Books of the East 34: Vedanta Sutras, part 1",
+"by": "ed. F. Max Muller, 1879-1910 (scanned text)",
+"source": "https://archive.org/search?query=%22sacred+books+of+the+east%22",
+"passages": 722
+},
+{
+"key": "sbe38",
+"collection": "Scripture",
+"title": "Sacred Books of the East 38: Vedanta Sutras, part 2",
+"by": "ed. F. Max Muller, 1879-1910 (scanned text)",
+"source": "https://archive.org/search?query=%22sacred+books+of+the+east%22",
+"passages": 566
+},
+{
+"key": "sbe41",
+"collection": "Scripture",
+"title": "Sacred Books of the East 41: Shatapatha Brahmana, part 3",
+"by": "ed. F. Max Muller, 1879-1910 (scanned text)",
+"source": "https://archive.org/search?query=%22sacred+books+of+the+east%22",
+"passages": 601
+},
+{
+"key": "sbe42",
+"collection": "Scripture",
+"title": "Sacred Books of the East 42: Hymns of the Atharvaveda",
+"by": "ed. F. Max Muller, 1879-1910 (scanned text)",
+"source": "https://archive.org/search?query=%22sacred+books+of+the+east%22",
+"passages": 889
+},
+{
+"key": "sbe43",
+"collection": "Scripture",
+"title": "Sacred Books of the East 43: Shatapatha Brahmana, part 4",
+"by": "ed. F. Max Muller, 1879-1910 (scanned text)",
+"source": "https://archive.org/search?query=%22sacred+books+of+the+east%22",
+"passages": 589
+},
+{
+"key": "sbe44",
+"collection": "Scripture",
+"title": "Sacred Books of the East 44: Shatapatha Brahmana, part 5",
+"by": "ed. F. Max Muller, 1879-1910 (scanned text)",
+"source": "https://archive.org/search?query=%22sacred+books+of+the+east%22",
+"passages": 790
+},
+{
+"key": "sbe46",
+"collection": "Scripture",
+"title": "Sacred Books of the East 46: Vedic Hymns, part 2 (Agni)",
+"by": "ed. F. Max Muller, 1879-1910 (scanned text)",
+"source": "https://archive.org/search?query=%22sacred+books+of+the+east%22",
+"passages": 354
+},
+{
+"key": "sbe48",
+"collection": "Scripture",
+"title": "Sacred Books of the East 48: Vedanta Sutras, part 3",
+"by": "ed. F. Max Muller, 1879-1910 (scanned text)",
+"source": "https://archive.org/search?query=%22sacred+books+of+the+east%22",
+"passages": 950
+}
+]

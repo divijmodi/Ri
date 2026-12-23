@@ -100,4 +100,29 @@ button { font: 500 15px var(--sans); cursor: pointer; }
 .rule { background: var(--soft); border-radius: var(--radius); padding: 12px 16px; }
 .note { font-size: 14px; color: var(--muted); }
 nav { flex-wrap: wrap; }
+
+/* scroll bars in the theme colours */
+html { scrollbar-color: var(--accent) var(--soft); scrollbar-width: thin; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--soft); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; border: 2px solid var(--soft); }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+::-webkit-scrollbar-corner { background: var(--soft); }
+
+/* small screens */
+@media (max-width: 640px) {
+  .top { padding: 10px 12px; gap: 6px; }
+  .brand { width: 100%; }
+  nav { width: 100%; overflow-x: auto; flex-wrap: nowrap; gap: 2px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  nav::-webkit-scrollbar { display: none; }
+  .link { white-space: nowrap; padding: 8px 9px; font-size: 13px; }
+  main { padding: 16px 12px 40px; }
+  .verse { padding: 14px 12px; }
+  .ask-row { gap: 6px; }
+  .ask-row .check { font-size: 13px; }
+  .facts table { font-size: 14px; }
+  .facts th, .facts td { padding: 7px 8px; }
+  .answer-text { font-size: 17px; }
+}
+@media (min-width: 1200px) { main, .top { max-width: 920px; } }
 .sa-link { display: inline-block; margin-top: 8px; font-size: 13px; color: var(--accent); }
