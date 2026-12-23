@@ -2,6 +2,7 @@
 import { Ri, Memory } from "./ri.js";
 import { makeFace } from "./ri-face.js";
 import { Voice } from "./ri-voice.js";
+import { popup } from "./popup.js";
 const $ = (s) => document.querySelector(s);
 const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const link = (text, href) => { const a = make("a", "", text); a.href = href; if (/^https/.test(href)) { a.target = "_blank"; a.rel = "noopener"; } return a; };
@@ -69,6 +70,12 @@ $("#ri-form").addEventListener("submit", (e) => { e.preventDefault(); send($("#r
 $("#ri-q").addEventListener("input", grow);
 $("#ri-q").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); send($("#ri-q").value); } });
 $("#ri-name-form").addEventListener("submit", (e) => { e.preventDefault(); if (!ri) return; ri.mem.d.name = $("#ri-name").value.trim().slice(0, 30); ri.mem.save(); draw(); });
-$("#ri-on").addEventListener("change", (e) => { if (!ri) return; if (!e.target.checked && !confirm("Switch memory off? Ri will also forget everything it knows about you. This can't be undone.")) { e.target.checked = true; return; } ri.mem.setOn(e.target.checked); draw(); });
-document.querySelectorAll("[data-ri-forget]").forEach((b) => b.addEventListener("click", () => { const all = b.dataset.riForget === "all"; if (!ri || !confirm(all ? "Forget everything Ri knows about you? This can't be undone." : "Delete this chat? What Ri has learned about you stays.")) return; hush(); ri.mem.forget(b.dataset.riForget); $("#ri-help").hidden = true; draw(); }));
+$("#ri-on").addEventListener("change", async (e) => {
+  const box = e.target; if (!ri) return;
+  if (!box.checked) { box.checked = true; if (!await popup({ title: "Switch memory off?", text: "Ri will also forget everything it knows about you. This can't be undone.", yes: "Switch off", no: "Keep it on" })) return; box.checked = false; }
+  ri.mem.setOn(box.checked); draw();
+});
+document.querySelectorAll("[data-ri-forget]").forEach((b) => b.addEventListener("click", async () => {
+  if (!ri || !await popup(b.dataset.riForget === "all" ? { title: "Forget everything?", text: "Ri will forget all it knows about you, and this chat. This can't be undone.", yes: "Forget everything", no: "Keep it" } : { title: "Delete this chat?", text: "What Ri has learned about you stays.", yes: "Delete chat", no: "Keep it" })) return;
+  hush(); ri.mem.forget(b.dataset.riForget); $("#ri-help").hidden = true; draw(); }));
 start().catch(() => { bubble("ri", "I couldn't load properly. Please reload the page. If you need someone right now, call Tele-MANAS on 14416, or 112 in an emergency."); });

@@ -126,3 +126,7 @@ html { scrollbar-color: var(--accent) var(--soft); scrollbar-width: thin; }
 }
 @media (min-width: 1200px) { main, .top { max-width: 920px; } }
 .sa-link { display: inline-block; margin-top: 8px; font-size: 13px; color: var(--accent); }
+.popup { width: min(420px, calc(100vw - 32px)); padding: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink); box-shadow: 0 16px 48px rgb(0 0 0 / .25); }
+.popup::backdrop { background: rgb(30 22 12 / .5); }
+.popup-in { padding: 22px; } .popup h2 { font: 600 20px/1.3 var(--serif); margin: 0 0 8px; } .popup p { font: 16px/1.6 var(--sans); margin: 0 0 20px; }
+.popup-row { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; } .popup-row button { width: auto; min-height: 44px; }

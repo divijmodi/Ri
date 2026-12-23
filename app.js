@@ -1,5 +1,6 @@
 // Gita guide: verse search (keyword + optional semantic), optional in-browser AI, and voice.
 import { GREETING } from "./ri.js";
+import { popup } from "./popup.js";
 import { makeSearch } from "./search.js";
 import { searchRamayana, ramCard, loadRamayana, loadLibrary, loadLibraryMeta, libraryReady, searchLibrary, passageCard } from "./library.js";
 const $ = (s) => document.querySelector(s);
@@ -153,7 +154,7 @@ async function ask(q) {
 // ---------- AI model (WebLLM, runs in the browser on WebGPU) ----------
 async function loadAI() {
   const status = $("#ai-status"), bar = $("#ai-progress"), btn = $("#ai-load");
-  if (!navigator.gpu) { status.textContent = "needs WebGPU"; alert("This browser does not support WebGPU. Try a recent Chrome or Edge on a computer. The guide still works without AI."); return; }
+  if (!navigator.gpu) { status.textContent = "needs WebGPU"; popup({ title: "AI can't run in this browser", text: "Try a recent Chrome or Edge on a computer. The guide still works without AI." }); return; }
   btn.disabled = true; bar.hidden = false; status.textContent = "loading";
   try {
     const webllm = await import(WEBLLM);
@@ -163,7 +164,7 @@ async function loadAI() {
     status.textContent = "on"; status.classList.add("on"); btn.textContent = "AI is on";
   } catch (e) {
     console.error(e); status.textContent = "failed"; btn.disabled = false;
-    alert("The AI model could not load on this device (it may not have enough graphics memory). The guide still works without it.");
+    popup({ title: "The AI model didn't load", text: "This device may not have enough graphics memory. The guide still works without it." });
   } finally { bar.hidden = true; }
 }
 
