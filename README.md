@@ -1,4 +1,4 @@
-# Gita guide
+# Ri
 
 Describe a problem in your own words and read what the Bhagavad Gita says, verse by verse, with sources.
 

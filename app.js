@@ -1,4 +1,4 @@
-// Gita guide: verse search (keyword + optional semantic), optional in-browser AI, and voice.
+// Ri: verse search (keyword + optional semantic), optional in-browser AI, and voice.
 import { GREETING } from "./ri.js";
 import { popup } from "./popup.js";
 import { makeSearch } from "./search.js";
