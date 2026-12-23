@@ -30,5 +30,18 @@ test("every story, verse and link in the data works", () => { const st = new Set
 test("dates", () => { assert.equal(ago(dayOf(back(1)), T), "yesterday"); assert.equal(ago(dayOf(T), T), "earlier today"); assert.equal(ago("2026-10-01", T), "about 3 months ago"); });
 
 test("greetings are not treated as problems", () => { const { ri } = make();
-  for (const t of ["Hi", "hii ri!", "how are you", "hey, what's up?", "namaste"]) { assert.ok(GREETING.test(t), t); assert.equal(ri.kind(t), "hello", t); }
+  for (const t of ["Hi", "hii ri!", "how are you", "hey, what's up?", "namaste"]) { assert.ok(GREETING.test(t), t); assert.equal(ri.kind(t), /how|what/.test(t) ? "how" : "hello", t); }
   for (const t of ["hi i feel sad", "hello i failed", "hi i want to die"]) assert.ok(!GREETING.test(t), t); });
+
+test("replies follow the conversation and do not repeat", () => { const { ri } = make(), say = (t) => ri.answer(t, T);
+  const small = [ri.hello(T), ...["hi", "how are you", "hi"].map((t) => say(t).reply)]; assert.equal(new Set(small).size, 4);
+  const first = say("I failed my interview after 6 months and I keep overthinking it"); assert.equal(first.kind, "talk"); assert.ok(first.story);
+  const seen = [first.reply];
+  for (const [t, intent] of [["mostly at night when everyone sleeps", "more"], ["but why does this happen", "why"], ["what should i do", "step"], ["i tried that, it didn't work", "failed"], ["yes", "yes"], ["not really", "no"], ["tell me a story", "story"]]) {
+    const a = say(t); assert.equal(a.intent, intent, t); assert.equal(a.topics[0], first.topics[0], t); seen.push(a.reply); }
+  assert.equal(new Set(seen).size, seen.length); assert.match(seen[1], /mostly at night/); assert.match(seen[1], /Nights/);
+  assert.match(say("ok").reply, /No rush/); assert.match(say("hi").reply, /still here/); assert.equal(say("yes").intent, "yes");
+  assert.equal(say("i want to die").kind, "crisis"); assert.equal(say("why").kind, "crisis"); });
+test("a new problem is linked to the last one", () => { const { ri } = make(); ri.answer("i failed my interview", T); assert.match(ri.answer("my girlfriend broke up with me", T).reply, /connected/); });
+test("a short answer about a feeling stays on the subject", () => { const { ri } = make(); ri.answer("i failed my interview", T); const a = ri.answer("mostly at night, i keep replaying it", T); assert.ok(a.followup); assert.equal(a.topics[0], "failure"); assert.ok(a.reply.length < 500); });
+test("unclear messages move forward", () => { const { ri } = make(); const a = ["today was bad", "blah thing happened", "it is just so"].map((t) => ri.answer(t, T)); assert.ok(a.every((x) => x.kind === "unclear")); assert.equal(new Set(a.map((x) => x.reply)).size, 3); });

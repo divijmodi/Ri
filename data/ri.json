@@ -42,7 +42,8 @@
    "asks": [
     "Which one thought keeps coming back the most?",
     "When does it get loudest, at night or during the day?"
-   ]
+   ],
+   "why2": "Think of a song stuck in your head. Fighting it makes it louder. Your mind repeats this because it still feels unfinished, not because the answer is hiding in there."
   },
   {
    "id": "failure",
@@ -89,7 +90,8 @@
    "asks": [
     "What part of it is hurting most: the result, or what you think it says about you?",
     "Who have you told about this so far?"
-   ]
+   ],
+   "why2": "It hurts this much because you let yourself hope. People who didn't care wouldn't feel it. The pain is measuring your effort, not your ability."
   },
   {
    "id": "exam",
@@ -130,7 +132,8 @@
    "asks": [
     "Which subject is scaring you the most right now?",
     "How many days do you have left?"
-   ]
+   ],
+   "why2": "Your body can't tell an exam from real danger. So it gives you a fast heart and a blank mind, when all you needed was a calm hour."
   },
   {
    "id": "heartbreak",
@@ -178,7 +181,8 @@
    "asks": [
     "What do you miss most, the person or how you felt with them?",
     "What do you wish you could have said?"
-   ]
+   ],
+   "why2": "You got used to someone being the first person you tell things to. That habit doesn't end on the day the relationship does, so every small thing reminds you."
   },
   {
    "id": "grief",
@@ -222,7 +226,8 @@
    "asks": [
     "Would you like to tell me about them?",
     "What is one memory of them that still makes you smile?"
-   ]
+   ],
+   "why2": "Love doesn't stop when a person goes. It keeps looking for somewhere to land, and that is what grief feels like."
   },
   {
    "id": "anger",
@@ -260,7 +265,8 @@
    "asks": [
     "If the anger could talk, what would it say you needed?",
     "Is it this one thing, or has it been building for a while?"
-   ]
+   ],
+   "why2": "Anger is usually standing in front of something softer, like hurt, or feeling ignored. It comes out first because it feels stronger than saying 'that hurt me'."
   },
   {
    "id": "lonely",
@@ -298,7 +304,8 @@
    "asks": [
     "Who was the last person you felt comfortable with?",
     "Did something change, or has it been like this for a long time?"
-   ]
+   ],
+   "why2": "We are made to need people. Loneliness is like hunger: it's a signal that you need something, not proof that nobody wants you."
   },
   {
    "id": "guilt",
@@ -339,7 +346,8 @@
    "asks": [
     "Is there something you can still repair, or is it more about forgiving yourself?",
     "What would you say to a friend who had done the same thing?"
-   ]
+   ],
+   "why2": "Guilt shows up when what we did and what we believe in don't match. That means your values are still working."
   },
   {
    "id": "fear",
@@ -383,7 +391,8 @@
    "asks": [
     "What exactly is the 'what if' that scares you?",
     "Has this feeling come before? What helped even a little that time?"
-   ]
+   ],
+   "why2": "Your mind is trying to protect you by showing you the worst ending. It forgets to show you all the ordinary endings, which happen far more often."
   },
   {
    "id": "decision",
@@ -423,7 +432,8 @@
    "asks": [
     "If nobody would judge you, which way would you lean?",
     "What are you most afraid of losing?"
-   ]
+   ],
+   "why2": "Choosing one thing means letting go of the other. So part of what you feel isn't confusion. It's a small goodbye."
   },
   {
    "id": "family",
@@ -466,7 +476,8 @@
    "asks": [
     "What do you wish they understood about you?",
     "Is there one person at home who listens to you a little more?"
-   ]
+   ],
+   "why2": "With family we want two things at once: to be ourselves, and to be accepted. When those pull apart, it hurts more than a fight with anyone else."
   },
   {
    "id": "unseen",
@@ -510,7 +521,8 @@
    "asks": [
     "Whose appreciation were you really hoping for?",
     "Has this happened once, or does it keep happening?"
-   ]
+   ],
+   "why2": "When nobody notices, it starts to feel as if the work didn't happen. But being unseen and being worthless are two different things."
   },
   {
    "id": "compare",
@@ -552,7 +564,8 @@
    "asks": [
     "Who is it that you compare yourself with the most?",
     "If nobody was ahead or behind, what would you actually want?"
-   ]
+   ],
+   "why2": "You see your own life from the inside, with all the mess. You see everyone else's from the outside, after they've tidied it up. That was never a fair match."
   },
   {
    "id": "confidence",
@@ -595,7 +608,8 @@
    "asks": [
     "Whose voice does that sound like, when it says you're not enough?",
     "When did you last feel a little proud of yourself?"
-   ]
+   ],
+   "why2": "We remember one insult longer than ten kind words. So the picture you have of yourself has been drawn mostly from the bad days."
   },
   {
    "id": "tired",
@@ -641,7 +655,8 @@
    "asks": [
     "When did you last have a day with nothing expected from you?",
     "Is it your body that's tired, or your heart?"
-   ]
+   ],
+   "why2": "You've probably been running on 'just a little more' for a long time. Being tired isn't laziness. It's what's left after giving too much for too long."
   },
   {
    "id": "money",
@@ -684,7 +699,8 @@
    "asks": [
     "What is the nearest date that's worrying you?",
     "Does anyone at home know how heavy this has become?"
-   ]
+   ],
+   "why2": "Money worry never clocks out. It sits behind every small decision, so your mind doesn't get to rest even when nothing is happening."
   }
  ],
  "stories": [

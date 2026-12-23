@@ -2,9 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>Gita guide</title>
 <meta name="description" content="Describe a problem and read what the Bhagavad Gita says, verse by verse, with sources.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -27,15 +30,25 @@
 
 <main>
   <section id="view-ri" class="view">
-    <h1>Talk to Ri</h1>
-    <p class="lede">Ri is an AI buddy who listens first, then shares a story, a line from the Gita and one small step. Ri is not a counsellor.</p>
-    <div id="ri-chat" role="log" aria-live="polite"></div>
+    <div class="ri-room">
+    <div class="ri-side">
+      <div class="ri-face"><canvas id="ri-face" role="img" aria-label="Ri's face"></canvas></div>
+      <div class="ri-who">
+        <h1>Talk to Ri</h1>
+        <p class="ri-muted">An AI buddy, not a counsellor.</p>
+        <button type="button" class="ghost" id="ri-voice" aria-pressed="false">Voice is off</button>
+      </div>
+    </div>
+    <div class="ri-main">
+    <div id="ri-chat" role="log" aria-live="polite" aria-label="Your talk with Ri" tabindex="0"></div>
     <div id="ri-help" class="crisis ri-help" hidden></div>
     <form id="ri-form" class="ask">
       <label for="ri-q" class="sr">Write to Ri</label>
-      <textarea id="ri-q" rows="2" maxlength="12000" placeholder="Write it all out. It doesn't have to make sense."></textarea>
+      <textarea id="ri-q" rows="2" maxlength="12000" placeholder="Write it all out…"></textarea>
       <div class="ask-row"><span class="grow"></span><button type="submit" class="primary" id="ri-send" disabled>Send</button></div>
     </form>
+    </div>
+    </div>
     <p id="ri-saved" class="ri-muted"></p>
     <details id="ri-memory" class="ri-memory">
       <summary>What Ri remembers</summary>
@@ -254,7 +267,7 @@
       <p><strong>The Sanskrit text</strong> is not included here. Each verse links to the original Sanskrit on the Gita Supersite from IIT Kanpur. Verse numbers follow the standard 700-verse text.</p>
       <p><strong>The Ramayana</strong> section uses Griffith's verse translation (books 1–6, 1870–74) and M. N. Dutt's prose Uttara Kanda (1894), both public domain. Each canto has a short summary written with AI help. Canto numbers follow these translations and can differ from the critical edition. Griffith left out some cantos, and the scanned Uttara Kanda has a few section numbers missing or misprinted.</p>
       <p><strong>The Library</strong> holds 78 public-domain books from Project Gutenberg and the Sacred Books of the East (archive.org). Some are scanned text with errors.</p>
-      <p><strong>Ri</strong> picks from replies written in advance with AI help. It matches your words to 16 common struggles, 16 stories with sources and chosen Gita verses. It can misunderstand you, and it can miss a message that needs urgent help. Messages about suicide or abuse get a fixed reply with helplines.</p>
+      <p><strong>Ri</strong> picks from replies written in advance with AI help. It matches your words to 16 common struggles, 16 stories with sources and chosen Gita verses. It can misunderstand you, and it can miss a message that needs urgent help. Messages about suicide or abuse get a fixed reply with helplines, and are never read aloud. Ri's voice is off until you turn it on, and uses only voices stored on your device.</p>
       <p><strong>It is not a counsellor.</strong> The Gita is a sacred text with many interpretations. For health, legal, money or safety problems, please also talk to a qualified person.</p>
       <p><strong>Privacy.</strong> Nothing you type or say is sent to a server by this page. Ri saves your talks in this browser so it can remember you, and you can delete them or switch that off. Messages about suicide or abuse are not saved. Voice input uses your browser's speech service, which in some browsers is processed by the browser maker.</p>
     </div>
