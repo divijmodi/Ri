@@ -75,12 +75,12 @@ export function makeFace(canvas) {
   gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); const at = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
   const U = Object.fromEntries(["res", "t", "open", "blink", "care", "look"].map((n) => [n, gl.getUniformLocation(pr, n)]));
   const still = matchMedia("(prefers-reduced-motion: reduce)");
-  let speaking = false, word = 0, open = 0, care = 0, careTo = 0, lx = 0, ly = 0, tx = 0, ty = 0, nextBlink = 2, last = 0, seen = true, timer = 0, lost = false, size = 300, slow = 0, before = 0;
+  let speaking = false, loud = 0, open = 0, care = 0, careTo = 0, lx = 0, ly = 0, tx = 0, ty = 0, nextBlink = 2, last = 0, seen = true, timer = 0, lost = false, size = 300, slow = 0, before = 0;
   function draw(now) {
     const t = now / 1000, box = canvas.getBoundingClientRect(), px = Math.min(size, Math.round(box.width * (devicePixelRatio || 1)));
     if (!px || lost) return;
     if (canvas.width !== px || canvas.height !== px) canvas.width = canvas.height = px;
-    const beat = Math.exp(-(t - word) * 5), want = speaking ? Math.min(1, .12 + .45 * Math.abs(Math.sin(t * 9.5)) * (.6 + .4 * Math.sin(t * 3.7)) + .4 * Math.max(0, beat)) : 0;
+    const want = speaking ? Math.min(1, loud * 1.15) : 0;   // the mouth follows how loud the voice is
     open += (want - open) * .5; care += (careTo - care) * .08; lx += (tx - lx) * .12; ly += (ty - ly) * .12;
     if (t > nextBlink + .22) nextBlink = t + 2 + Math.random() * 3.5;
     const b = t > nextBlink ? Math.sin(Math.min(1, (t - nextBlink) / .22) * Math.PI) : 0;
@@ -97,5 +97,5 @@ export function makeFace(canvas) {
   canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); lost = true; canvas.classList.add("lost"); });
   if (!still.matches) addEventListener("pointermove", (e) => { const r = canvas.getBoundingClientRect(), k = (v) => Math.max(-1, Math.min(1, v)); tx = k((e.clientX - r.left - r.width / 2) / 500); ty = -k((e.clientY - r.top - r.height / 2) / 500); }, { passive: true });
   wake();
-  return { speaking(on) { speaking = on && !still.matches; wake(); }, word() { word = performance.now() / 1000; }, care(on) { careTo = on ? 1 : 0; wake(); } };
+  return { speaking(on) { speaking = on && !still.matches; wake(); }, level(v) { loud = v; }, care(on) { careTo = on ? 1 : 0; wake(); } };
 }

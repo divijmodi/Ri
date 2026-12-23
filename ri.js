@@ -206,6 +206,7 @@ export class Ri {
   }
   hello(now = new Date()) { return this.write({ kind: "hello", name: this.mem.d.name, open: this.mem.latestOpen(now) }); }
   label(id) { return this.sit.get(id)?.label || id; }
+  // p.voice: the same reply for reading aloud, without the person's name, dates or own words
   write(p) {
     const name = p.name, o = p.open && this.sit.has(p.open.topic) ? p.open : null;
     switch (p.kind) {
@@ -214,6 +215,7 @@ export class Ri {
       case "remember": return this.mem.d.on ? "Got it. I'll remember that. You can see or delete it any time under \"What Ri remembers\"." : "My memory is switched off right now, so I can't keep that. You can turn it on under \"What Ri remembers\".";
       case "recall": {
         const st = this.mem.d.struggles.filter((s) => s.status === "open" && this.sit.has(s.topic)).slice(-4).map((s) => this.label(s.topic)), f = this.mem.d.facts.slice(-12).map((x) => x.text).join("; ");
+        if (p.voice && (st.length || f)) return "Here's what I remember about you. Is there anything I should update?";
         const bits = [st.length && `You've told me about ${st.join(", ")}.`, f && `In your own words: ${f}.`].filter(Boolean);
         return bits.length ? bits.join(" ") + " Is there anything I should update?" : "Not much yet. Tell me about yourself, or say \"remember that...\" and I'll keep it.";
       }
@@ -222,7 +224,7 @@ export class Ri {
       case "hello": if (p.keep?.length) return `Hey${name ? ` ${name}` : ""}, I'm still here. We were talking about ${this.label(p.keep[0])}. Do you want to carry on with that, or is it something else?`;
         if (p.again) return "Hey again! What's on your mind? Even one line is enough to start.";
         if (p.greeted) return `Hi${name ? ` ${name}` : ""}! I'm glad you came. ${o ? `Do you want to talk about ${this.label(o.topic)}, or is it something else today?` : "How has your day been, honestly?"}`;
-        return `${name ? `Hey ${name}!` : "Hey!"} ${o ? `Good to see you. ${o.when} you told me about ${this.label(o.topic)}. How is that sitting with you now?` : "I'm Ri. Tell me what's going on, as long or as messy as you like. I'll listen first."}`;
+        return `${name ? `Hey ${name}!` : "Hey!"} ${o ? `Good to see you. ${p.voice ? "You" : `${o.when} you`} told me about ${this.label(o.topic)}. How is that sitting with you now?` : "I'm Ri. Tell me what's going on, as long or as messy as you like. I'll listen first."}`;
       case "thanks": return "Always. I'm here whenever you want to talk. Go easy on yourself today.";
       case "good": return `${name ? `${name}, that` : "That"} makes me so happy to hear!${o ? ` I remember how heavy ${this.label(o.topic)} felt when you told me about it.` : ""} Enjoy this one properly, you earned it. What do you think made the difference?`;
       case "unclear": if (p.turn >= 2) return "I'm sorry, I'm still not getting it, and I don't want to guess. Which one is closest: studies, work, money, family, a relationship, losing someone, or your own thoughts? Tell me one, and we'll start there.";
@@ -240,20 +242,21 @@ export class Ri {
       if (p.intent === "no") return ["Fair enough, then I had that part wrong. Help me understand it better.", q].join("\n\n");
       if (p.intent === "story") out.push("Of course. This one fits what you've been telling me.");
       else {
-        out.push([p.said && `"${p.said}." I hear you.`, p.cue || (!p.said && FOLLOW[(p.turn - 1) % FOLLOW.length])].filter(Boolean).join(" "));
+        out.push([p.said && (p.voice ? "I hear you." : `"${p.said}." I hear you.`), p.cue || (!p.said && FOLLOW[(p.turn - 1) % FOLLOW.length])].filter(Boolean).join(" "));
         if (p.turn === 1 && p.n <= 1 && p.topics.length > 1) out.push(`It sounds like ${this.label(p.topics[1])} is part of this too.`);
         if (p.turn % 2 === 0) out.push("Maybe try this one. " + p.step);
         out.push(q); return out.join("\n\n");
       }
-    } else out.push((p.bridge ? `I'm still thinking about what you said about ${this.label(p.bridge)}, and this sounds connected to it. ` : name ? `${name}, I'm here. ` : "") + p.mirror + (p.topics.length > 1 && p.topics[1] !== p.bridge ? ` And I can hear there's some ${this.label(p.topics[1]).replace(/^(being|feeling) /, "")} mixed in with it too.` : ""));
-    if (p.past) out.push(`I remember you told me about ${s.label} ${p.past.when} as well: "${p.past.quote}" So this isn't just one bad day. You've been carrying it for a while.`);
+    } else out.push((p.bridge ? `I'm still thinking about what you said about ${this.label(p.bridge)}, and this sounds connected to it. ` : name ? `${name}, I'm here. ` : "") + p.mirror + (p.topics.length > 1 && p.topics[1] !== p.bridge ? ` And it sounds like ${this.label(p.topics[1])} is part of it too.` : ""));
+    if (p.past) out.push(`I remember you told me about ${s.label} ${p.voice ? "as well." : `${p.past.when} as well: "${p.past.quote}"`} So this isn't just one bad day. You've been carrying it for a while.`);
     if (p.story) {
       if (!p.followup) out.push(s.why);
       const v = p.verse, lead = ["There's a line in the Gita I'd like to leave with you", "Something Krishna says fits here", "This one from the Gita made me think of you"][p.n % 3];
-      out.push(p.story.text, `${lead} (${v.ch}.${v.v}): "${v.meaning}"`);
+      out.push(p.story.text, p.voice ? `${lead}.\n${v.meaning}` : `${lead} (${v.ch}.${v.v}): "${v.meaning}"`);
     }
     out.push((p.story ? "One small thing for today. " : "Maybe try this one. ") + p.step, p.ask);
     return out.join("\n\n");
   }
-  answer(text, now = new Date()) { const p = this.plan(text, now); if (p.kind === "hello") p.greeted = true; const reply = this.write(p); this.mem.learn(text, p, reply, now); return { ...p, reply, help: HELP[p.kind] }; }
+  answer(text, now = new Date()) { const p = this.plan(text, now); if (p.kind === "hello") p.greeted = true; const reply = this.write(p), spoken = HELP[p.kind] ? "" : this.write({ ...p, name: "", voice: true });   // replies about suicide or abuse are never read aloud: someone may be listening
+    this.mem.learn(text, p, reply, now); return { ...p, reply, spoken, help: HELP[p.kind] }; }
 }

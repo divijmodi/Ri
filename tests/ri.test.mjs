@@ -1,5 +1,6 @@
 // Run: node --test tests/
 import test from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs";
+import { pieces, clipName } from "../ri-voice.js"; import { existsSync } from "node:fs";
 import { Ri, Memory, GREETING, ago, dayOf } from "../ri.js";
 const J = (f) => JSON.parse(readFileSync(new URL("../data/" + f, import.meta.url), "utf8")), data = J("ri.json"), verses = J("gita.json");
 const T = new Date(2026, 11, 23, 10), back = (n) => new Date(+T - n * 864e5);
@@ -45,3 +46,9 @@ test("replies follow the conversation and do not repeat", () => { const { ri } =
 test("a new problem is linked to the last one", () => { const { ri } = make(); ri.answer("i failed my interview", T); assert.match(ri.answer("my girlfriend broke up with me", T).reply, /connected/); });
 test("a short answer about a feeling stays on the subject", () => { const { ri } = make(); ri.answer("i failed my interview", T); const a = ri.answer("mostly at night, i keep replaying it", T); assert.ok(a.followup); assert.equal(a.topics[0], "failure"); assert.ok(a.reply.length < 500); });
 test("unclear messages move forward", () => { const { ri } = make(); const a = ["today was bad", "blah thing happened", "it is just so"].map((t) => ri.answer(t, T)); assert.ok(a.every((x) => x.kind === "unclear")); assert.equal(new Set(a.map((x) => x.reply)).size, 3); });
+
+test("everything Ri says aloud is recorded, without names or the person's words", () => { const known = J("../audio/ri/lines.json").sort((a, b) => b.length - a.length);
+  assert.equal(new Set(known.map(clipName)).size, known.length); for (const k of known) assert.ok(existsSync(new URL("../audio/ri/" + clipName(k) + ".mp3", import.meta.url)), k);
+  const talks = data.situations.flatMap((s, i) => [["my name is Asha", "hi", "how are you", "today was bad", "i feel zzqq " + s.keys[0] + " " + data.situations[(i + 5) % 16].keys[0], "mostly at night zzqq my papa", "why", "what should i do", "didn't work", "yes", "no", "tell me a story", "zzqq people laugh every day", "ok", "hi", "what do you remember about me", "remember that zzqq is my dog", "thanks", "i passed", "blah blah one", "blah blah two", "blah blah three"]]);
+  for (const talk of talks) { const { ri } = make(); for (const day of [3, 0]) for (const text of talk) { const a = ri.answer(text, back(day)); if (a.help) { assert.equal(a.spoken, ""); continue; } assert.ok(a.spoken); assert.doesNotMatch(a.spoken, /Asha|zzqq/); for (const p of pieces(a.spoken, known)) assert.ok(p.ok, text + " -> " + p.text); } }
+  const { ri } = make(); assert.equal(ri.answer("i want to die", T).spoken, ""); assert.equal(make().ri.answer("my husband hits me", T).spoken, ""); });

@@ -1,6 +1,7 @@
 // Ri's page: chat, sources, helplines and "What Ri remembers". All text is added as text, never as HTML.
 import { Ri, Memory } from "./ri.js";
 import { makeFace } from "./ri-face.js";
+import { Voice } from "./ri-voice.js";
 const $ = (s) => document.querySelector(s);
 const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const link = (text, href) => { const a = make("a", "", text); a.href = href; if (/^https/.test(href)) { a.target = "_blank"; a.rel = "noopener"; } return a; };
@@ -10,29 +11,18 @@ try { face = makeFace($("#ri-face")); } catch (e) { console.warn(e); }
 if (!face) $("#ri-face").classList.add("lost");             // no 3D here: the site icon is shown instead
 
 // ---------- voice ----------
-// Only voices that live on this device are used: some browser voices send the text to a server.
-const synth = window.speechSynthesis, KEY = "ri-voice"; let voiceOn = false, turn = 0;
+const KEY = "ri-voice", HI = "Hi, I'm Ri. I'll read my replies to you."; let voiceOn = false, talking = false;
 try { voiceOn = store?.getItem(KEY) === "on"; } catch { /* keep it off */ }
-const voice = () => { const v = (synth?.getVoices() || []).filter((x) => x.localService && /^en/i.test(x.lang)); return v.find((x) => /en.IN/i.test(x.lang)) || v[0]; };
-function voiceButton(talking) { const b = $("#ri-voice"), none = voiceOn && !voice(); b.textContent = talking ? "Stop speaking" : none ? "No voice on this device" : voiceOn ? "Voice is on" : "Voice is off"; b.setAttribute("aria-pressed", String(voiceOn)); b.classList.toggle("on", voiceOn && !none); }
-function hush() { turn++; synth?.cancel(); face?.speaking(false); voiceButton(false); }
-function say(text) {
-  hush(); const v = voice(); if (!voiceOn || !v) return;
-  const mine = turn, parts = text.replace(/\((\d+)\.(\d+)\)/g, "(chapter $1, verse $2)").match(/[^.!?\n]+[.!?"']*\s*/g) || [];   // short pieces: long ones get cut off in Chrome
-  const next = () => { if (mine !== turn) return; const p = parts.shift(); if (!p) { face?.speaking(false); voiceButton(false); return; } if (!p.trim()) return next();
-    const u = new SpeechSynthesisUtterance(p.trim()); u.voice = v; u.lang = v.lang; u.rate = .95;
-    u.onstart = () => { if (mine === turn) { face?.speaking(true); voiceButton(true); } }; u.onboundary = () => face?.word(); u.onend = next; u.onerror = () => { if (mine === turn) hush(); };
-    synth.speak(u); };
-  next();
-}
+function voiceButton(failed) { const b = $("#ri-voice"); b.textContent = talking ? "Stop speaking" : failed ? "Voice didn't load" : voiceOn ? "Voice is on" : "Voice is off"; b.setAttribute("aria-pressed", String(voiceOn)); b.classList.toggle("on", voiceOn); }
+const voice = new Voice("audio/ri/", { level: (v) => face?.level(v), state: (s) => { talking = s === "speaking"; face?.speaking(talking); voiceButton(s === "failed"); } });
+const hush = () => voice.stop(), say = (text) => { if (voiceOn) voice.say(text); };
 $("#ri-voice").addEventListener("click", () => {
-  if (synth?.speaking) return hush();
+  if (talking) return hush();
   voiceOn = !voiceOn; try { store?.setItem(KEY, voiceOn ? "on" : "off"); } catch { /* not saved */ }
-  voiceButton(false); if (voiceOn) say("Hi, I'm Ri. I'll read my replies to you.");
+  voiceButton(); say(HI);
 });
-synth?.addEventListener?.("voiceschanged", () => { if (!synth.speaking) voiceButton(false); }); voiceButton(false);
-addEventListener("pagehide", hush);
-document.addEventListener("click", (e) => { const b = e.target.closest?.("[data-view]"); if (b && b.dataset.view !== "ri") hush(); });
+voiceButton(); addEventListener("pagehide", hush);
+document.addEventListener("click", (e) => { const b = e.target.closest?.("[data-view], .brand"); if (b && b.dataset.view !== "ri") hush(); });
 
 // ---------- chat ----------
 // The room fills what is left of the screen, so the chat scrolls inside it and the page stays put.
@@ -56,7 +46,7 @@ function send(text) {
   if (a.help) { $("#ri-help").replaceChildren(...a.help.map(([n, t]) => { const s = make("span", "", n + ": "); s.append(link(t, "tel:" + t)); return s; })); $("#ri-help").hidden = false; }
   $("#ri-q").value = ""; grow(); memory();
   show(mine, true); face?.care(!["hello", "how", "good", "thanks", "okay", "remember", "recall"].includes(a.kind));
-  a.help ? hush() : say(a.reply);                            // replies about suicide or abuse are never read aloud: someone may be listening
+  a.help ? hush() : say(a.spoken);
 }
 function grow() { const q = $("#ri-q"); q.style.height = "auto"; q.style.height = q.scrollHeight + "px"; }
 
