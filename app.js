@@ -231,6 +231,15 @@ document.addEventListener("click", (e) => {
   e.preventDefault(); el.scrollIntoView({ behavior: "smooth", block: "center" });
   el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1500);
 });
+// clicking the site name opens Talk to Ri (brand-home)
+const brand = $(".brand");
+if (brand) {
+  brand.setAttribute("role", "link"); brand.setAttribute("tabindex", "0"); brand.style.cursor = "pointer";
+  brand.title = "Talk to Ri";
+  const goHome = () => { show(document.getElementById("view-ri") ? "ri" : "ask"); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  brand.addEventListener("click", goHome);
+  brand.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goHome(); } });
+}
 $("#ask-form").addEventListener("submit", (e) => { e.preventDefault(); ask($("#q").value); });
 $("#q").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask($("#q").value); } });
 $("#speak").addEventListener("click", () => speak($("#answer-text").innerText, $("#lang").value));

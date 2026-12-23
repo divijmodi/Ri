@@ -48,9 +48,10 @@ export function loadLibrary(onProgress) {
     await loadLibraryMeta();
     ROWS = await fetch("library/rows.json").then((x) => x.json());
     const res = await fetch("library/vecs.bin");
-    const total = +res.headers.get("content-length") || ROWS.length * 384, reader = res.body.getReader();
+    // size from the row count: servers may compress the file, so Content-Length is not the real size
+    const total = ROWS.length * 384, reader = res.body.getReader();
     const buf = new Int8Array(total); let got = 0;
-    for (;;) { const { done, value } = await reader.read(); if (done) break; buf.set(new Int8Array(value.buffer, value.byteOffset, value.length), got); got += value.length; onProgress?.(got / total); }
+    for (;;) { const { done, value } = await reader.read(); if (done) break; if (got + value.length > total) throw new Error("library vectors larger than expected"); buf.set(new Int8Array(value.buffer, value.byteOffset, value.length), got); got += value.length; onProgress?.(got / total); }
     VECS = buf;
   })();
   return loading;
