@@ -254,14 +254,14 @@ $("#menu").addEventListener("click", () => setMenu(!$(".top").classList.contains
 document.addEventListener("click", (e) => { if (!e.target.closest(".top") || e.target.closest("nav [data-view]")) setMenu(false); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $(".top").classList.contains("menu-open")) { setMenu(false); $("#menu").focus(); } });
 
-// colour theme: Auto follows the device; Light is cream, Dark is warm brown
-const THEMES = [["auto", "◐ Auto"], ["light", "☀ Light"], ["dark", "☾ Dark"]];
+// colour theme: Light (cream) is the default; Dark is warm brown; Auto follows the device
+const THEMES = [["light", "☀ Light"], ["dark", "☾ Dark"], ["auto", "◐ Auto"]];
 function applyTheme(t) {
   if (t === "auto") delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t;
   $("#theme").textContent = THEMES.find((x) => x[0] === t)[1];
-  try { t === "auto" ? localStorage.removeItem("theme") : localStorage.setItem("theme", t); } catch (e) {}
+  try { localStorage.setItem("theme", t); } catch (e) {}
 }
-let themeNow = (() => { try { return localStorage.getItem("theme") || "auto"; } catch (e) { return "auto"; } })();
+let themeNow = "light"; try { const t = localStorage.getItem("theme"); if (THEMES.some((x) => x[0] === t)) themeNow = t; } catch (e) {}
 applyTheme(themeNow);
 $("#theme").addEventListener("click", () => { const i = THEMES.findIndex((x) => x[0] === themeNow); themeNow = THEMES[(i + 1) % 3][0]; applyTheme(themeNow); });
 

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="ri.css">
-<script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem("theme");if(t==="dark")document.documentElement.dataset.theme=t;else if(t==="auto")delete document.documentElement.dataset.theme}catch(e){}</script>
 </head>
 <body>
 <header class="top">
@@ -25,7 +25,7 @@
     <button class="link" data-view="library">Library</button>
     <button class="link" data-view="facts">Facts</button>
     <button class="link" data-view="about">About</button>
-    <button class="link" id="theme" type="button" aria-label="Colour theme">◐ Auto</button>
+    <button class="link" id="theme" type="button" aria-label="Colour theme">☀ Light</button>
   </nav>
 </header>
 
