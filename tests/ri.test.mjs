@@ -1,6 +1,6 @@
 // Run: node --test tests/
 import test from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs";
-import { Ri, Memory, ago, dayOf } from "../ri.js";
+import { Ri, Memory, GREETING, ago, dayOf } from "../ri.js";
 const J = (f) => JSON.parse(readFileSync(new URL("../data/" + f, import.meta.url), "utf8")), data = J("ri.json"), verses = J("gita.json");
 const T = new Date(2026, 11, 23, 10), back = (n) => new Date(+T - n * 864e5);
 const store = () => { const m = new Map(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v), removeItem: (k) => m.delete(k), raw: () => m.get("ri-memory") || "" }; };
@@ -28,3 +28,7 @@ test("damaged, missing or full storage never breaks Ri", () => { const s = store
   const r = new Ri(data, verses, new Memory(null)); assert.ok(r.answer("i got rejected", T).reply); assert.equal(r.mem.saved, false); });
 test("every story, verse and link in the data works", () => { const st = new Set(data.stories.map((x) => x.id)), vs = new Set(verses.map((v) => v.id)); for (const s of data.situations) { s.stories.forEach((x) => assert.ok(st.has(x), x)); s.verses.forEach((x) => assert.ok(vs.has(x), x)); assert.ok(s.steps.length && s.asks.length && s.mirror.length && s.why); } data.stories.forEach((x) => assert.match(x.url, /^https:\/\//)); });
 test("dates", () => { assert.equal(ago(dayOf(back(1)), T), "yesterday"); assert.equal(ago(dayOf(T), T), "earlier today"); assert.equal(ago("2026-10-01", T), "about 3 months ago"); });
+
+test("greetings are not treated as problems", () => { const { ri } = make();
+  for (const t of ["Hi", "hii ri!", "how are you", "hey, what's up?", "namaste"]) { assert.ok(GREETING.test(t), t); assert.equal(ri.kind(t), "hello", t); }
+  for (const t of ["hi i feel sad", "hello i failed", "hi i want to die"]) assert.ok(!GREETING.test(t), t); });

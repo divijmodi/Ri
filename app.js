@@ -1,4 +1,5 @@
 // Gita guide: verse search (keyword + optional semantic), optional in-browser AI, and voice.
+import { GREETING } from "./ri.js";
 import { makeSearch } from "./search.js";
 import { searchRamayana, ramCard, loadRamayana, loadLibrary, loadLibraryMeta, libraryReady, searchLibrary, passageCard } from "./library.js";
 const $ = (s) => document.querySelector(s);
@@ -121,6 +122,12 @@ async function ask(q) {
     $("#verses").innerHTML = ""; vs.forEach((v) => $("#verses").appendChild(verseCard(v)));
     $("#answer-text").innerHTML = "<p>What you are feeling matters, and you deserve support right now. Please call one of the numbers above, or tell someone you trust how you feel.</p><p>The Gita also says that no one who tries to do good ever comes to a bad end (" + linkCites("6.40") + "), and that you can lift yourself up and be your own friend (" + linkCites("6.5") + "). Pain like this can pass (" + linkCites("2.14") + ").</p>";
     $("#crisis").scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
+  }
+  if (GREETING.test(q.replace(/’/g, "'"))) {   // small talk has no matching verse
+    $("#verses").innerHTML = ""; $("#ram-block").hidden = true; $("#lib-list").innerHTML = "";
+    $("#answer-text").innerHTML = '<p>Hello! Tell me what is troubling you, and I will find verses that fit.</p><p>If you would rather just talk, Ri will listen.</p><p><button type="button" class="primary" data-view="ri">Talk to Ri</button></p>';
+    $("#answer").hidden = false;
     return;
   }
   const vs = await search(q, 5);

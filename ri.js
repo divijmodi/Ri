@@ -49,6 +49,8 @@ const WEAK = new Set(["mind", "thoughts", "family", "mother", "father", "mom", "
 const BOOST = { grief: 2, heartbreak: 1.5, failure: 1.2, overthinking: 0.9, family: 0.9 };
 const GOOD = /\b(i passed|got selected|got the job|feeling (?:much )?better|feel (?:much )?better|it went well|good news|we patched up|i did it|sorted out|accha lag raha|ab theek|ho gaya selection|so happy|cleared it|i cleared)\b/i;
 const NOT_GOOD = /\b(not|never|don'?t|isn'?t|no)\b[^.!?]{0,15}\b(better|well|good news|happy)\b/i;
+// The whole message is small talk, with no problem in it. The verse page uses this too.
+export const GREETING = /^(?:(?:hi+|he+y+|hello+|namaste|namaskar|yo|sup|good (?:morning|evening|night|afternoon)|kaise ho|kem cho|how are (?:you|u)|how r u|what'?s up|whats up|ri|bro|yaar|there|buddy|friend|नमस्ते|નમસ્તે)[\s,!.?]*)+$/i;
 const HELLO = /^\s*(hi+|hey+|hello+|namaste|yo|good (?:morning|evening|night|afternoon)|kaise ho|kem cho|sup)\b[\s\w,!.?]{0,20}$/i;
 const THANKS = /^\s*(thanks?|thank you|thank u|thx|shukriya|dhanyavaad|ok(?:ay)?|hmm+|k)\b[\s\w,!.]{0,20}$/i;
 const KEEP = /^\s*(?:ri,?\s+)?(?:please\s+)?remember\s+(?!when\b|how\b)(?:that\s+)?([\s\S]{4,300})$/i;
@@ -156,7 +158,7 @@ export class Ri {
     if (KEEP.test(t)) return "remember";
     if (RECALL.test(t)) return "recall";
     if (GOOD.test(t) && !NOT_GOOD.test(t)) return "good";
-    if (HELLO.test(t) && !this.understand(t).length) return "hello";
+    if ((HELLO.test(t) || GREETING.test(t.replace(/’/g, "'").trim())) && !this.understand(t).length) return "hello";
     if (THANKS.test(t) && !this.understand(t).length) return "thanks";
     return "talk";
   }
