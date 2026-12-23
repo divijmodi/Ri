@@ -1,0 +1,215 @@
+// Gita guide: verse search (keyword + optional semantic), optional in-browser AI, and voice.
+import { makeSearch } from "./search.js";
+const $ = (s) => document.querySelector(s);
+const WEBLLM = "https://esm.run/@mlc-ai/web-llm@0.2.89";
+
+let VERSES = [];          // {id, ch, v, speaker, sa, tr, meaning, themes}
+let byId = new Map();
+let embedder = null, verseVecs = null, llm = null;
+
+const EXAMPLES = [
+  "I work hard but never get credit and feel like giving up",
+  "I am scared of failing my exams",
+  "I lost someone I love and cannot stop grieving",
+  "I get angry very quickly",
+  "I can't decide between my career and my family",
+  "My mind keeps wandering and I can't focus",
+];
+
+const CRISIS = /(suicid|kill myself|end my life|end it all|want to die|wish i was dead|self[- ]?harm|hurt myself|cut myself|no reason to live|better off without me|aatmahatya|atmahatya|marna chahta|marna chahti|jeena nahi|आत्महत्या|मरना चाहत|जीना नहीं|આત્મહત્યા|મરવું છે)/i;
+// In a crisis, never run open search (it can surface harsh verses). Show only these, chosen by hand.
+const CRISIS_VERSES = ["bg.6.5", "bg.6.40", "bg.9.22", "bg.2.14", "bg.18.66"];
+
+// ---------- data ----------
+async function loadData() {
+  const res = await fetch("data/gita.json");
+  VERSES = await res.json();
+  VERSES.forEach((v) => byId.set(v.id, v));
+  buildIndex();
+}
+
+// ---------- search (shared with the evaluation in tools/eval.mjs) ----------
+let engine = null;
+function buildIndex() { engine = makeSearch(VERSES); }
+
+// ---------- semantic search (verse vectors are precomputed; only the question is embedded, in a worker) ----------
+let worker = null, pending = new Map(), seq = 0;
+async function loadEmbedder() {
+  try {
+    const d = await (await fetch("data/gita_vecs.json")).json();
+    const pos = new Map(d.ids.map((id, i) => [id, i]));
+    verseVecs = VERSES.map((v) => d.vecs[pos.get(v.id)].map((x) => x / 127));
+    engine = makeSearch(VERSES, verseVecs);
+    worker = new Worker("embed-worker.js", { type: "module" });
+    worker.onmessage = (e) => {
+      if (e.data.type === "ready") embedder = true;
+      if (e.data.type === "error") console.warn("Semantic search unavailable", e.data.error);
+      if (e.data.type === "result") { pending.get(e.data.id)?.(e.data.vec); pending.delete(e.data.id); }
+    };
+  } catch (e) { console.warn("Semantic search unavailable, using keyword search only", e); }
+}
+function embedQuery(text) {
+  return new Promise((res) => {
+    const id = ++seq; pending.set(id, res); worker.postMessage({ id, text });
+    setTimeout(() => { if (pending.has(id)) { pending.delete(id); res(null); } }, 8000);
+  });
+}
+async function search(q, k = 5) {
+  const qv = embedder && verseVecs ? await embedQuery(q) : null;
+  return engine.rank(q, qv, k, 0.5);   // 0.5 scored best on eval/search_tests.json
+}
+
+// ---------- rendering ----------
+const ref = (v) => `${v.ch}.${v.v}`;
+function verseCard(v) {
+  const el = document.createElement("article");
+  el.className = "verse"; el.id = "v-" + v.id;
+  el.innerHTML = `
+    <div class="v-head"><span class="v-ref">Bhagavad Gita ${ref(v)}</span>
+      <span class="v-actions"><span class="v-speaker">${v.speaker}</span>
+      <button class="mini" data-say="${v.id}" aria-label="Listen to verse ${ref(v)}">▶</button></span></div>
+    <a class="sa-link" href="https://heritage.iitk.ac.in/SBG/${v.ch}.${v.v}" target="_blank" rel="noopener">Read the Sanskrit ↗</a>
+    <p class="v-meaning"></p>${v.situations?.length ? `<p class="v-sit">Speaks to: ${v.situations.map((x)=>x.replace(/[<>&]/g,"")).join(" · ")}</p>` : ""}
+    <div class="v-tags">${v.themes.map((t) => `<span class="tag">${t}</span>`).join("")}</div>`;
+  el.querySelector(".v-meaning").textContent = v.meaning;
+  return el;
+}
+function linkCites(text) {
+  // turn "2.47" or "BG 2.47" into links to the verse card, only for verses that exist
+  const esc = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+  return esc(text).replace(/\b(?:(?:BG|Gita) )?(\d{1,2})\.(\d{1,2})\b/g, (m, c, v) =>
+    byId.has(`bg.${c}.${v}`) ? `<a class="cite" href="#v-bg.${c}.${v}">BG ${c}.${v}</a>` : m);
+}
+function plainAnswer(q, vs) {
+  const k = vs.filter((v) => v.speaker === "Krishna");
+  const main = k[0] || vs[0];
+  const parts = [`The verse closest to your situation is ${ref(main)}. ${main.meaning}`];
+  const more = (k.length > 1 ? k.slice(1, 3) : vs.slice(1, 3));
+  if (more.length) parts.push("Related teaching: " + more.map((v) => `${ref(v)}: ${v.meaning}`).join(" "));
+  parts.push("Read each verse below in full, and think about how it applies to you.");
+  return parts;
+}
+async function aiAnswer(q, vs, onToken) {
+  const context = vs.map((v) => `BG ${ref(v)} (${v.speaker}): ${v.meaning}`).join("\n");
+  const messages = [
+    { role: "system", content: "You explain the Bhagavad Gita kindly and simply. Use ONLY the verses given. Cite each verse you use as BG chapter.verse, for example BG 2.47. Never invent verses or quotes. Do not give medical, legal or financial instructions. If the verses do not fit the problem, say so. Answer in 120-180 words, in the language of the question." },
+    { role: "user", content: `My problem: ${q}\n\nVerses:\n${context}\n\nExplain what these verses teach about my situation and one practical step I could take.` },
+  ];
+  let text = "";
+  const stream = await llm.chat.completions.create({ messages, stream: true, temperature: 0.4, max_tokens: 400 });
+  for await (const chunk of stream) { text += chunk.choices[0]?.delta?.content || ""; onToken(text); }
+  return text;
+}
+
+async function ask(q) {
+  q = q.trim(); if (!q) return;
+  const crisis = CRISIS.test(q);
+  $("#crisis").hidden = !crisis;
+  if (crisis) {
+    const vs = CRISIS_VERSES.map((id) => byId.get(id)).filter(Boolean);
+    $("#answer").hidden = false;
+    $("#verses").innerHTML = ""; vs.forEach((v) => $("#verses").appendChild(verseCard(v)));
+    $("#answer-text").innerHTML = "<p>What you are feeling matters, and you deserve support right now. Please call one of the numbers above, or tell someone you trust how you feel.</p><p>The Gita also says that no one who tries to do good ever comes to a bad end (" + linkCites("6.40") + "), and that you can lift yourself up and be your own friend (" + linkCites("6.5") + "). Pain like this can pass (" + linkCites("2.14") + ").</p>";
+    $("#crisis").scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
+  }
+  const vs = await search(q, 5);
+  const box = $("#answer"), out = $("#answer-text"), list = $("#verses");
+  box.hidden = false; list.innerHTML = ""; vs.forEach((v) => list.appendChild(verseCard(v)));
+  if (!vs.length) { out.innerHTML = "<p>I couldn't find a verse that matches. Try describing the feeling or situation in other words.</p>"; return; }
+  if (llm) {
+    out.innerHTML = '<p class="loading">Thinking…</p>';
+    try {
+      const t = await aiAnswer(q, vs, (t) => (out.innerHTML = t.split(/\n\n+/).map((p) => `<p>${linkCites(p)}</p>`).join("")));
+      // guard: drop citations to verses that were not retrieved
+      const allowed = new Set(vs.map(ref));
+      const bad = [...t.matchAll(/(\d{1,2})\.(\d{1,2})/g)].map((m) => m[0]).filter((r) => !allowed.has(r) && byId.has("bg." + r));
+      if (bad.length) out.insertAdjacentHTML("beforeend", `<p class="loading">Note: the AI also mentioned ${[...new Set(bad)].join(", ")}, which is not among the verses shown. Check it before relying on it.</p>`);
+    } catch (e) { out.innerHTML = plainAnswer(q, vs).map((p) => `<p>${linkCites(p)}</p>`).join(""); }
+  } else {
+    out.innerHTML = plainAnswer(q, vs).map((p) => `<p>${linkCites(p)}</p>`).join("");
+  }
+  box.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+// ---------- AI model (WebLLM, runs in the browser on WebGPU) ----------
+async function loadAI() {
+  const status = $("#ai-status"), bar = $("#ai-progress"), btn = $("#ai-load");
+  if (!navigator.gpu) { status.textContent = "needs WebGPU"; alert("This browser does not support WebGPU. Try a recent Chrome or Edge on a computer. The guide still works without AI."); return; }
+  btn.disabled = true; bar.hidden = false; status.textContent = "loading";
+  try {
+    const webllm = await import(WEBLLM);
+    llm = await webllm.CreateMLCEngine($("#model").value, {
+      initProgressCallback: (p) => { bar.firstElementChild.style.width = Math.round((p.progress || 0) * 100) + "%"; status.textContent = p.text?.slice(0, 40) || "loading"; },
+    });
+    status.textContent = "on"; status.classList.add("on"); btn.textContent = "AI is on";
+  } catch (e) {
+    console.error(e); status.textContent = "failed"; btn.disabled = false;
+    alert("The AI model could not load on this device (it may not have enough graphics memory). The guide still works without it.");
+  } finally { bar.hidden = true; }
+}
+
+// ---------- voice ----------
+const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+function setupMic() {
+  const mic = $("#mic");
+  if (!Rec) { mic.title = "Voice input is not supported in this browser"; mic.disabled = true; mic.style.opacity = .4; return; }
+  let rec = null;
+  mic.addEventListener("click", () => {
+    if (rec) { rec.stop(); return; }
+    rec = new Rec(); rec.lang = $("#lang").value; rec.interimResults = true;
+    const base = $("#q").value ? $("#q").value + " " : "";
+    rec.onresult = (e) => { $("#q").value = base + [...e.results].map((r) => r[0].transcript).join(""); };
+    rec.onend = () => { mic.classList.remove("listening"); rec = null; if ($("#q").value.trim()) ask($("#q").value); };
+    rec.onerror = () => mic.classList.remove("listening");
+    mic.classList.add("listening"); rec.start();
+  });
+}
+function speak(text, lang) {
+  if (!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = lang; u.rate = 0.95;
+  const voice = speechSynthesis.getVoices().find((v) => v.lang === lang) || speechSynthesis.getVoices().find((v) => v.lang.startsWith(lang.slice(0, 2)));
+  if (voice) u.voice = voice;
+  u.onend = () => { $("#stop").hidden = true; };
+  $("#stop").hidden = false;
+  speechSynthesis.speak(u);
+}
+
+// ---------- reader ----------
+function setupReader() {
+  const sel = $("#chapter");
+  for (let c = 1; c <= 18; c++) sel.add(new Option(`Chapter ${c}`, c));
+  const draw = () => {
+    const r = $("#reader"); r.innerHTML = "";
+    VERSES.filter((v) => v.ch === +sel.value).forEach((v) => r.appendChild(verseCard(v)));
+  };
+  sel.addEventListener("change", draw);
+  draw();
+}
+
+// ---------- wiring ----------
+function show(view) {
+  document.querySelectorAll(".view").forEach((s) => (s.hidden = s.id !== "view-" + view));
+  document.querySelectorAll(".link").forEach((b) => b.toggleAttribute("aria-current", b.dataset.view === view));
+}
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.dataset.view) show(t.dataset.view);
+  if (t.dataset.say) { const v = byId.get(t.dataset.say); speak(v.meaning, "en-IN"); }
+});
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("a.cite"); if (!a) return;
+  const el = document.querySelector(a.getAttribute("href").replace(/\./g, "\\.")); if (!el) return;
+  e.preventDefault(); el.scrollIntoView({ behavior: "smooth", block: "center" });
+  el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1500);
+});
+$("#ask-form").addEventListener("submit", (e) => { e.preventDefault(); ask($("#q").value); });
+$("#q").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask($("#q").value); } });
+$("#speak").addEventListener("click", () => speak($("#answer-text").innerText, $("#lang").value));
+$("#stop").addEventListener("click", () => { speechSynthesis.cancel(); $("#stop").hidden = true; });
+$("#ai-load").addEventListener("click", loadAI);
+EXAMPLES.forEach((x) => { const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = x; b.onclick = () => { $("#q").value = x; ask(x); }; $("#examples").appendChild(b); });
+
+loadData().then(() => { setupReader(); setupMic(); loadEmbedder(); });

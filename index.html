@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gita guide</title>
+<meta name="description" content="Describe a problem and read what the Bhagavad Gita says, verse by verse, with sources.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark" aria-hidden="true">॥</span> Gita guide</div>
+  <nav>
+    <button class="link" data-view="ask" aria-current="page">Ask</button>
+    <button class="link" data-view="read">Read the Gita</button>
+    <button class="link" data-view="about">About</button>
+  </nav>
+</header>
+
+<main>
+  <section id="view-ask" class="view">
+    <h1>What is troubling you?</h1>
+    <p class="lede">Describe your situation in your own words. The guide finds the Gita verses that speak to it and explains them, always showing the verse it relies on.</p>
+
+    <form id="ask-form" class="ask">
+      <label for="q" class="sr">Your problem</label>
+      <textarea id="q" rows="3" placeholder="For example: I work hard but never get credit, and I feel like giving up."></textarea>
+      <div class="ask-row">
+        <button type="button" id="mic" class="icon-btn" aria-label="Speak your question" title="Speak">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg>
+        </button>
+        <select id="lang" aria-label="Voice language">
+          <option value="en-IN">English (India)</option>
+          <option value="hi-IN">हिन्दी</option>
+          <option value="gu-IN">ગુજરાતી</option>
+          <option value="mr-IN">मराठी</option>
+          <option value="ta-IN">தமிழ்</option>
+        </select>
+        <span class="grow"></span>
+        <button type="submit" class="primary">Ask</button>
+      </div>
+      <div class="examples" id="examples"></div>
+    </form>
+
+    <div id="crisis" class="crisis" hidden>
+      <strong>You don't have to face this alone.</strong>
+      If you are thinking about harming yourself, please talk to someone now. In India, call
+      <a href="tel:14416">Tele-MANAS 14416</a> (free, 24×7) or <a href="tel:112">112</a> in an emergency.
+      Outside India, contact your local emergency number.
+    </div>
+
+    <div id="answer" class="answer" hidden>
+      <div class="answer-head">
+        <h2>What the Gita says</h2>
+        <div class="answer-tools">
+          <button id="speak" class="ghost" type="button">▶ Listen</button>
+          <button id="stop" class="ghost" type="button" hidden>■ Stop</button>
+        </div>
+      </div>
+      <div id="answer-text" class="answer-text" aria-live="polite"></div>
+      <h3 class="verses-h">Verses used</h3>
+      <div id="verses" class="verses"></div>
+    </div>
+
+    <details class="ai" id="ai-panel">
+      <summary>AI explanation <span id="ai-status" class="pill">off</span></summary>
+      <p>The guide always works without AI: it finds the verses and shows their meaning. Turning on the AI writes a short explanation that connects them to your situation. The AI runs entirely in your browser, so your words never leave your device. The first time, it downloads a model (about 1 GB) and needs a browser with WebGPU, such as recent Chrome or Edge.</p>
+      <div class="ai-row">
+        <select id="model">
+          <option value="Qwen2.5-1.5B-Instruct-q4f16_1-MLC">Qwen 2.5, 1.5B (better, about 1 GB)</option>
+          <option value="Qwen2.5-0.5B-Instruct-q4f16_1-MLC">Qwen 2.5, 0.5B (faster, about 400 MB)</option>
+        </select>
+        <button id="ai-load" type="button" class="ghost">Turn on AI</button>
+      </div>
+      <div id="ai-progress" class="progress" hidden><div></div></div>
+    </details>
+  </section>
+
+  <section id="view-read" class="view" hidden>
+    <h1>Read the Gita</h1>
+    <div class="reader-tools">
+      <select id="chapter" aria-label="Chapter"></select>
+    </div>
+    <div id="reader" class="verses"></div>
+  </section>
+
+  <section id="view-about" class="view" hidden>
+    <h1>About this guide</h1>
+    <div class="prose">
+      <p><strong>How it answers.</strong> Your words are matched against the meaning and themes of all 700 verses. The closest verses are shown with their chapter and verse number, so you can always check the source. The optional AI explanation is allowed to use only those verses.</p>
+      <p><strong>The English meanings</strong> are short translations written with AI help directly from the Sanskrit. They are not a published translation. For study, compare them with a scholarly translation.</p>
+      <p><strong>The Sanskrit text</strong> is not included here. Each verse links to the original Sanskrit on the Gita Supersite from IIT Kanpur. Verse numbers follow the standard 700-verse text.</p>
+      <p><strong>It is not a counsellor.</strong> The Gita is a sacred text with many interpretations. For health, legal, money or safety problems, please also talk to a qualified person.</p>
+      <p><strong>Privacy.</strong> Nothing you type or say is sent to a server by this page. Voice input uses your browser's speech service, which in some browsers is processed by the browser maker.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">Answers cite their verses. Check important points against the text.</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
