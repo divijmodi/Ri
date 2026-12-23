@@ -212,4 +212,15 @@ $("#stop").addEventListener("click", () => { speechSynthesis.cancel(); $("#stop"
 $("#ai-load").addEventListener("click", loadAI);
 EXAMPLES.forEach((x) => { const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = x; b.onclick = () => { $("#q").value = x; ask(x); }; $("#examples").appendChild(b); });
 
+// colour theme: Auto follows the device; Light is cream, Dark is warm brown
+const THEMES = [["auto", "◐ Auto"], ["light", "☀ Light"], ["dark", "☾ Dark"]];
+function applyTheme(t) {
+  if (t === "auto") delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t;
+  $("#theme").textContent = THEMES.find((x) => x[0] === t)[1];
+  try { t === "auto" ? localStorage.removeItem("theme") : localStorage.setItem("theme", t); } catch (e) {}
+}
+let themeNow = (() => { try { return localStorage.getItem("theme") || "auto"; } catch (e) { return "auto"; } })();
+applyTheme(themeNow);
+$("#theme").addEventListener("click", () => { const i = THEMES.findIndex((x) => x[0] === themeNow); themeNow = THEMES[(i + 1) % 3][0]; applyTheme(themeNow); });
+
 loadData().then(() => { setupReader(); setupMic(); loadEmbedder(); });
