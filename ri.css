@@ -26,4 +26,6 @@
   .ri-says { font-size: 17px; line-height: 1.6; } #ri-q { min-height: 40px; height: 40px; flex: 1; min-width: 0; }
   .ri-main .ask { display: flex; align-items: flex-end; gap: 8px; } .ri-main .ask .grow { display: none; } .ri-main .ask .ask-row { flex: none; } .ri-main .ask .primary { width: auto; flex: none; }
 }
-@media (max-height: 520px) { .ri-room { height: max(300px, calc(100dvh - 8px)); } .ri-face { width: 72px; margin: 0 auto; } }
+/* short screens: phone sideways, or its keyboard open. The message box must stay on screen */
+@media (max-height: 520px) { .ri-room { height: max(200px, calc(100dvh - var(--ri-top, 90px) - 8px)); } .ri-face { width: 72px; margin: 0 auto; } #ri-q { min-height: 40px; height: 40px; } }
+@media (max-height: 520px) and (max-width: 720px) { .ri-room { grid-template-rows: minmax(0, 1fr); } .ri-side { display: none; } }

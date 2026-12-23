@@ -248,6 +248,12 @@ $("#stop").addEventListener("click", () => { speechSynthesis.cancel(); $("#stop"
 $("#ai-load").addEventListener("click", loadAI);
 EXAMPLES.forEach((x) => { const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = x; b.onclick = () => { $("#q").value = x; ask(x); }; $("#examples").appendChild(b); });
 
+// phone menu: closes after choosing a page, on Escape, and on a tap outside
+const setMenu = (open) => { $(".top").classList.toggle("menu-open", open); $("#menu").setAttribute("aria-expanded", String(open)); };
+$("#menu").addEventListener("click", () => setMenu(!$(".top").classList.contains("menu-open")));
+document.addEventListener("click", (e) => { if (!e.target.closest(".top") || e.target.closest("nav [data-view]")) setMenu(false); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $(".top").classList.contains("menu-open")) { setMenu(false); $("#menu").focus(); } });
+
 // colour theme: Auto follows the device; Light is cream, Dark is warm brown
 const THEMES = [["auto", "◐ Auto"], ["light", "☀ Light"], ["dark", "☾ Dark"]];
 function applyTheme(t) {
