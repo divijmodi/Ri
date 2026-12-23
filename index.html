@@ -15,7 +15,8 @@
   <div class="brand"><span class="mark" aria-hidden="true">॥</span> Gita guide</div>
   <nav>
     <button class="link" data-view="ask" aria-current="page">Ask</button>
-    <button class="link" data-view="read">Read the Gita</button>
+    <button class="link" data-view="read">Read</button>
+    <button class="link" data-view="facts">Facts</button>
     <button class="link" data-view="about">About</button>
     <button class="link" id="theme" type="button" aria-label="Colour theme">◐ Auto</button>
   </nav>
@@ -64,6 +65,15 @@
       <div id="answer-text" class="answer-text" aria-live="polite"></div>
       <h3 class="verses-h">Verses used</h3>
       <div id="verses" class="verses"></div>
+      <div id="ram-block" hidden>
+        <h3 class="verses-h">From the Ramayana</h3>
+        <div id="ram-list" class="verses"></div>
+      </div>
+      <div id="lib-block" hidden>
+        <h3 class="verses-h">From the Library</h3>
+        <div id="lib-list" class="verses"></div>
+        <button id="lib-more" type="button" class="ghost">Search the Library too (downloads about 15 MB once)</button>
+      </div>
     </div>
 
     <details class="ai" id="ai-panel">
@@ -81,12 +91,136 @@
   </section>
 
   <section id="view-read" class="view" hidden>
-    <h1>Read the Gita</h1>
+    <h1>Read</h1>
     <div class="reader-tools">
+      <select id="work" aria-label="Text"><option value="gita">Bhagavad Gita</option><option value="ram">Ramayana (canto summaries)</option></select>
       <select id="chapter" aria-label="Chapter"></select>
     </div>
     <div id="reader" class="verses"></div>
   </section>
+
+  <section id="view-library" class="view" hidden>
+    <h1>Library</h1>
+    <p class="lede">Search old, public-domain English translations: the full Mahabharata, Upanishads, Vedic hymns, law books, Puranas, Yoga-Vasishtha, classical literature and regional folklore. These are 19th and early 20th century translations; their wording and some views are dated.</p>
+    <form id="lib-form" class="ask">
+      <label for="lq" class="sr">Search the library</label>
+      <textarea id="lq" rows="2" placeholder="For example: what happens to the soul after death"></textarea>
+      <div class="ask-row">
+        <label class="check"><input type="checkbox" value="Scripture" checked> Scripture</label>
+        <label class="check"><input type="checkbox" value="Literature" checked> Literature</label>
+        <label class="check"><input type="checkbox" value="Folklore" checked> Folklore</label>
+        <label class="check"><input type="checkbox" value="Reference"> Old reference books</label>
+        <span class="grow"></span><button class="primary" type="submit">Search</button>
+      </div>
+      <div id="lib-progress" class="progress" hidden><div></div></div>
+    </form>
+    <div id="lib-results" class="verses" style="margin-top:20px"></div>
+    <h3 class="verses-h">Books in the library</h3>
+    <div id="book-list" class="book-list"></div>
+  </section>
+
+<section id="view-facts" class="view" hidden>
+  <h1>Facts and sources</h1>
+  <p class="lede">What the oldest texts actually say, where to read them free, and which popular claims need care. This research was prepared and checked by AI (Claude) on 23 December 2026, not by a human expert, and an update is in progress. Each item links to its source. "Secondary" means the page reports what others found, often Wikipedia.</p>
+
+  <div class="prose facts">
+    <p class="rule"><strong>Two rules help everywhere.</strong> The age of a text is not the age of a copy. And "later addition" says when words were added. It does not mean false, and it does not decide religious value.</p>
+
+    <h2>Where to start reading, free</h2>
+    <table>
+      <tr><th>If you want</th><th>Go to</th></tr>
+      <tr><td>The four Vedas, some with recitation</td><td><a href="https://vedicheritage.gov.in/samhitas/" target="_blank" rel="noopener">Vedic Heritage Portal</a> (Government of India)</td></tr>
+      <tr><td>The Gita in Sanskrit, word by word</td><td><a href="https://heritage.iitk.ac.in/gitasupersite" target="_blank" rel="noopener">Heritage IIT Kanpur</a></td></tr>
+      <tr><td>Valmiki's Ramayana with English</td><td><a href="https://www.valmikiramayan.net/" target="_blank" rel="noopener">valmikiramayan.net</a> (six books; no Uttara Kanda)</td></tr>
+      <tr><td>The whole Mahabharata in English</td><td><a href="https://www.gutenberg.org/ebooks/15474" target="_blank" rel="noopener">Ganguli's translation</a>, also in this site's Library</td></tr>
+      <tr><td>The Mahabharata critical text in Sanskrit</td><td><a href="https://indology.info/bombay/mahabharata/statement.html" target="_blank" rel="noopener">BORI electronic text</a></td></tr>
+      <tr><td>Manu and other law books in English</td><td><a href="https://en.wikisource.org/wiki/Sacred_Books_of_the_East" target="_blank" rel="noopener">Sacred Books of the East</a> (Manu is volume 25)</td></tr>
+      <tr><td>Vedas, Puranas and Tantras in Sanskrit</td><td><a href="https://gretil.sub.uni-goettingen.de/gretil.html" target="_blank" rel="noopener">GRETIL</a> (check each file's terms)</td></tr>
+      <tr><td>Tamil sacred poems</td><td><a href="https://www.projectmadurai.org/" target="_blank" rel="noopener">Project Madurai</a></td></tr>
+      <tr><td>Kannada vachanas</td><td><a href="https://vachana.sanchaya.net/" target="_blank" rel="noopener">Vachana Sanchaya</a></td></tr>
+      <tr><td>Many versions of Rama's story</td><td><a href="https://publishing.cdlib.org/ucpressebooks/view?docId=ft3j49n8h7&amp;brand=ucpress" target="_blank" rel="noopener"><em>Many Ramayanas</em>, ed. Richman</a> (free to read, in copyright)</td></tr>
+    </table>
+    <p class="note">Free does not always mean legal: some archive.org uploads may not be lawful, and Gutenberg's public-domain labels are for the USA.</p>
+
+    <h2>Old words, younger copies</h2>
+    <table>
+      <tr><th>Text</th><th>Scholars' date of the text</th><th>Early surviving copy</th></tr>
+      <tr><td>Rigveda</td><td>Core about 1500–1000 BCE, debated (<a href="https://en.wikipedia.org/wiki/Rigveda" target="_blank" rel="noopener">secondary</a>)</td><td>Nepal, about 1040 CE (secondary)</td></tr>
+      <tr><td>Main Upanishads</td><td>About 700–300 BCE (<a href="https://iep.utm.edu/upanis/" target="_blank" rel="noopener">secondary</a>)</td><td>Not established</td></tr>
+      <tr><td>Mahabharata</td><td>About 400 BCE–400 CE (<a href="https://openjournals.library.sydney.edu.au/SSSC/article/download/7323/7742" target="_blank" rel="noopener">Mukherjee</a>)</td><td>Shalyaparvan, 12 November 1392 CE, Kathmandu (<a href="https://ora.ox.ac.uk/objects/uuid:5c3fd6a7-6ce7-45fa-91a5-6547c7f6d1a9/files/s79407z54k" target="_blank" rel="noopener">Formigatti</a>)</td></tr>
+      <tr><td>Bhagavad Gita</td><td>Usually 2nd–1st century BCE (<a href="https://en.wikipedia.org/wiki/Bhagavad_Gita" target="_blank" rel="noopener">secondary</a>)</td><td>1332 CE in a 1905 catalogue, unconfirmed; two others listed about 1376 CE. None proven oldest</td></tr>
+      <tr><td>Valmiki's Ramayana</td><td>Core of Books 2–6 about 5th–4th century BCE (Brockington, <a href="https://www.sahapedia.org/the-premier-performances-of-the-r%C4%81m%C4%81ya%E1%B9%87a-of-v%C4%81lm%C4%ABki" target="_blank" rel="noopener">secondary</a>)</td><td>Nepal, Samvat 1076, about 1019–1020 CE</td></tr>
+      <tr><td>Puranas</td><td>First versions probably 3rd–10th century CE (secondary)</td><td>Skanda Purana, about 810 CE (<a href="https://www.universiteitleiden.nl/en/research/research-projects/humanities/the-skandapur%C4%81%E1%B9%87a-project" target="_blank" rel="noopener">Leiden</a>)</td></tr>
+    </table>
+
+    <h3>The oldest Gita copy is still not known</h3>
+    <ul>
+      <li><strong>1332 CE:</strong> Durbar Library, Kathmandu, No. 1608, in Hara Prasad Shastri's 1905 catalogue (<a href="https://archive.org/download/ACatalogueOfPalm-leafAndSelectedPaperMss.BelongingToTheDurbar/page/n192_w1000.jpg" target="_blank" rel="noopener">page image</a>). A very short entry; no modern check of the date was found. The oldest copy is not settled.</li>
+      <li><strong>About 1376 CE:</strong> a Nepalese copy on microfilm A 932-8(3) (<a href="https://ora.ox.ac.uk/objects/uuid:5c3fd6a7-6ce7-45fa-91a5-6547c7f6d1a9/files/s79407z54k" target="_blank" rel="noopener">Formigatti 2022</a>, p. 78), listed as uncatalogued.</li>
+      <li><strong>"1376 A.D.":</strong> a Sharada-script copy at BORI, Pune, with Shridhara's commentary (<a href="https://media.unesco.org/sites/default/files/webform/mow001/bhagavadgita-five-select-manuscripts-in-sarada-script.pdf" target="_blank" rel="noopener">UNESCO paper</a>). The date depends on reading a coded verse and is the more doubtful one.</li>
+      <li>The often-repeated "oldest Gita, 1492, Oxford" would be more than a century later than these, and its date is unexplained.</li>
+    </ul>
+
+    <h2>Famous scenes: are they in the oldest text?</h2>
+    <p>Searched in BORI's Mahabharata and in Valmiki's Ramayana. "Not found" means not found in the editions checked. Many of these scenes are in later manuscripts and retellings, which are respected works in their own right.</p>
+    <table>
+      <tr><th>Scene</th><th>What the text shows</th></tr>
+      <tr><td>Ganesha writes the Mahabharata</td><td>Not in BORI's main text (<a href="https://indology.info/bombay/mahabharata/text/UR/MBh01.txt" target="_blank" rel="noopener">Book 1</a>)</td></tr>
+      <tr><td>Draupadi laughs at Duryodhana</td><td>The narrator does not name her (2.43); Duryodhana later claims she laughed (2.46.30) (<a href="https://indology.info/bombay/mahabharata/text/UR/MBh02.txt" target="_blank" rel="noopener">Book 2</a>)</td></tr>
+      <tr><td>"A blind man's son is blind"</td><td>Not found (<a href="https://indology.info/bombay/mahabharata/text/UR/MBh02.txt" target="_blank" rel="noopener">Book 2</a>)</td></tr>
+      <tr><td>Krishna gives Draupadi endless cloth</td><td>New garments appear with no giver named (2.61.41); later Krishna recalls she cried out to him (5.58.21)</td></tr>
+      <tr><td>Krishna hides the sun to trap Jayadratha</td><td>Not in the main text; the sun really sets (7.121). The scene is in an appendix (<a href="https://indology.info/bombay/mahabharata/apps/UR/Supp07.txt" target="_blank" rel="noopener">Book 7 notes</a>)</td></tr>
+      <tr><td>Lakshmana Rekha</td><td>Not in Valmiki: Lakshmana asks the forest deities to guard Sita and leaves (<a href="https://www.valmikiramayan.net/utf8/aranya/sarga45/aranyasans45.htm" target="_blank" rel="noopener">Aranya 45</a>). It appears in later retellings; where it first appears is still being checked</td></tr>
+      <tr><td>Shabari tastes the berries first</td><td>Not in Valmiki: she offers forest food (<a href="https://www.valmikiramayan.net/utf8/aranya/sarga74/aranyaitrans74.htm" target="_blank" rel="noopener">Aranya 74</a>)</td></tr>
+      <tr><td>Ahalya turned to stone</td><td>Not in Valmiki: she lives unseen, fasting (<a href="https://www.valmikiramayan.net/utf8/baala/sarga48/balaitrans48.htm" target="_blank" rel="noopener">Bala 48</a>)</td></tr>
+      <tr><td>Diwali lamps for Rama's return</td><td>Valmiki's return has flags, flowers and music, not a festival of lamps (<a href="https://www.valmikiramayan.net/utf8/yuddha/sarga127/yuddhasans127.htm" target="_blank" rel="noopener">Yuddha 127</a>). The first text linking Diwali with the return was not found</td></tr>
+    </table>
+
+    <h2>How some stories changed</h2>
+    <table>
+      <tr><th>Story</th><th>Earlier form found</th><th>Later familiar form</th></tr>
+      <tr><td>The flood fish</td><td>Shatapatha Brahmana: a fish saves Manu, not called Vishnu; Mahabharata 3.185: the fish is Brahma</td><td>Vishnu's Matsya avatar (Matsya Purana)</td></tr>
+      <tr><td>Killing the buffalo demon Mahisha</td><td>Mahabharata 3.221: Skanda kills him</td><td>The Goddess kills him (<em>Devi Mahatmya</em>, about 5th–6th century)</td></tr>
+      <tr><td>Daksha's sacrifice</td><td>Mahabharata 12.274: Shiva's wife Uma does not die</td><td>Sati dies at the rite (Puranas)</td></tr>
+      <tr><td>The ten avatars</td><td>Mahabharata 12.326 has a different set</td><td>The standard ten, settled before the 10th century</td></tr>
+      <tr><td>Radha</td><td>Named in the Prakrit <em>Gatha Saptasati</em> (secondary)</td><td>Major role from Jayadeva's <em>Gita Govinda</em>, 12th century</td></tr>
+    </table>
+
+    <h2>Numbers and words with a history</h2>
+    <ul>
+      <li><strong>Yugas:</strong> Kali Yuga as 432,000 years appears in the Mahabharata, Manu and Puranas, not the Vedas. The date 3102 BCE comes from an astronomical tradition and cannot by itself date the war (secondary).</li>
+      <li><strong>33 gods or 33 crore?</strong> Old lists count 33 gods. <em>Koti</em> can mean ten million or "kind"; the "33 crore" reading is disputed.</li>
+      <li><strong>Asura</strong> did not always mean demon: in the Rigveda, Indra, Agni and Varuna are called asura.</li>
+      <li><strong>Holi:</strong> the Narada Purana says Holika is burned because she terrorised Prahlada; it does not call her his aunt (<a href="https://www.wisdomlib.org/hinduism/book/narada-purana-english/d/doc1857989.html" target="_blank" rel="noopener">chapter 124</a>).</li>
+      <li><strong>Onam:</strong> the Tamil <em>Maduraikkanci</em> mentions Onam as Mayon's (Vishnu's) day but names neither Mahabali nor Vamana (<a href="https://sangamtranslationsbyvaidehi.com/pathuppattu-mathuraikkanji-1/" target="_blank" rel="noopener">translation</a>).</li>
+    </ul>
+
+    <h2>Archaeology shows worship, not epic events</h2>
+    <table>
+      <tr><th>Date</th><th>Evidence</th></tr>
+      <tr><td>About 190–180 BCE</td><td>Coins of Agathocles show Samkarshana (Balarama) and Vasudeva (Krishna) (secondary)</td></tr>
+      <tr><td>About 113 BCE</td><td>Heliodorus pillar, Vidisha: a Greek envoy honours Vasudeva (secondary)</td></tr>
+      <tr><td>401 CE</td><td>Udayagiri caves: Vishnu, Shiva, Durga and Ganesha together (secondary)</td></tr>
+      <tr><td>533–534 CE</td><td>Khoh copper plate quotes the Mahabharata as Vyasa's "hundred thousand" (<a href="https://dharmalekha.info/texts/INSSiddham00088" target="_blank" rel="noopener">inscription text</a>)</td></tr>
+    </table>
+    <ul>
+      <li><strong>Indus script:</strong> still undeciphered. Its texts are very short, and scholars still debate what language, if any, they record.</li>
+      <li><strong>Dwarka:</strong> a marine study calls the offshore structures a jetty, possibly late medieval (<a href="https://www.ancientportsantiques.com/wp-content/uploads/Documents/PLACES/IndOc-Gulf/GujaratDwarka-Gaur2004.pdf" target="_blank" rel="noopener">Gaur 2004</a>). A 2026 ASI dig at Bet Dwarka reported layers about 2,200–2,300 years old (news report).</li>
+      <li><strong>Giant Ghatotkacha skeleton:</strong> false. The image is an artist's sculpture (<a href="https://www.altnews.in/skeleton-of-ghatotkach-no-its-a-gigantic-sculpture-by-an-italian-artist/" target="_blank" rel="noopener">Alt News</a>).</li>
+      <li><strong>"9,000-year-old city" in the Gulf of Khambhat:</strong> unproven; a loose piece of dredged wood was dated (secondary).</li>
+      <li><strong>Exact war dates from star positions:</strong> contested. One supporter argues for 3067 BCE and rejects another's 5561 BCE (<a href="https://pragyata.com/mahabharata-war-date-rebuttal-to-claim-of-5561-bce/" target="_blank" rel="noopener">Achar</a>). Software can calculate the sky but cannot decide what a verse means.</li>
+    </ul>
+
+    <h2>Before you share a claim</h2>
+    <ol>
+      <li>Ask for the text, the edition, and the chapter and verse.</li>
+      <li>For a manuscript or object, ask its date and how that date was worked out.</li>
+      <li>Read the verses around a quote to see who is speaking.</li>
+      <li>If you can't find it, say "not found in the editions I checked", not "fake".</li>
+    </ol>
+    <p class="note">This summary is not complete. Many dates rest on secondary sources, and the oldest copies of most texts are still unknown. The full report lists what was not checked.</p>
+  </div>
+</section>
 
   <section id="view-about" class="view" hidden>
     <h1>About this guide</h1>
@@ -94,6 +228,8 @@
       <p><strong>How it answers.</strong> Your words are matched against the meaning and themes of all 700 verses. The closest verses are shown with their chapter and verse number, so you can always check the source. The optional AI explanation is allowed to use only those verses.</p>
       <p><strong>The English meanings</strong> are short translations written with AI help directly from the Sanskrit. They are not a published translation. For study, compare them with a scholarly translation.</p>
       <p><strong>The Sanskrit text</strong> is not included here. Each verse links to the original Sanskrit on the Gita Supersite from IIT Kanpur. Verse numbers follow the standard 700-verse text.</p>
+      <p><strong>The Ramayana</strong> section uses Griffith's verse translation (books 1–6, 1870–74) and M. N. Dutt's prose Uttara Kanda (1894), both public domain. Each canto has a short summary written with AI help. Canto numbers follow these translations and can differ from the critical edition. Griffith left out some cantos, and the scanned Uttara Kanda has a few section numbers missing or misprinted.</p>
+      <p><strong>The Library</strong> holds 78 public-domain books from Project Gutenberg and the Sacred Books of the East (archive.org). Some are scanned text with errors.</p>
       <p><strong>It is not a counsellor.</strong> The Gita is a sacred text with many interpretations. For health, legal, money or safety problems, please also talk to a qualified person.</p>
       <p><strong>Privacy.</strong> Nothing you type or say is sent to a server by this page. Voice input uses your browser's speech service, which in some browsers is processed by the browser maker.</p>
     </div>

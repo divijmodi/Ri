@@ -79,4 +79,25 @@ button { font: 500 15px var(--sans); cursor: pointer; }
 .loading { color: var(--muted); font-style: italic; }
 @media (max-width: 520px) { .primary { flex: 1; } }
 .v-sit { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+.v-title { font: 600 17px var(--serif); margin: 8px 0 0; }
+.more { margin-top: 10px; font-size: 14px; color: var(--muted); }
+.more summary { cursor: pointer; }
+.passage { white-space: pre-wrap; font: 15px/1.7 var(--serif); color: var(--ink); max-height: 360px; overflow: auto; margin: 8px 0; }
+.passage-text { font-size: 16px; }
+.book-list h4 { font: 600 15px var(--sans); margin: 18px 0 6px; }
+.book-list ul { margin: 0; padding-left: 18px; }
+.book-list li { margin: 4px 0; }
+.book-list a { color: var(--ink); }
+.muted { color: var(--muted); font-size: 13px; }
+#lib-more { margin-top: 8px; }
+.facts h2 { font: 600 22px var(--serif); margin: 32px 0 10px; }
+.facts h3 { text-transform: none; letter-spacing: 0; color: var(--ink); font-size: 16px; }
+.facts table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 8px 0; display: block; overflow-x: auto; }
+.facts th, .facts td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.facts th { font-weight: 600; background: var(--soft); }
+.facts a { color: var(--accent); }
+.facts li { margin: 6px 0; }
+.rule { background: var(--soft); border-radius: var(--radius); padding: 12px 16px; }
+.note { font-size: 14px; color: var(--muted); }
+nav { flex-wrap: wrap; }
 .sa-link { display: inline-block; margin-top: 8px; font-size: 13px; color: var(--accent); }

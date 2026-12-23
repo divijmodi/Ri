@@ -1,5 +1,6 @@
 // Gita guide: verse search (keyword + optional semantic), optional in-browser AI, and voice.
 import { makeSearch } from "./search.js";
+import { searchRamayana, ramCard, loadRamayana, loadLibrary, loadLibraryMeta, libraryReady, searchLibrary, passageCard } from "./library.js";
 const $ = (s) => document.querySelector(s);
 const WEBLLM = "https://esm.run/@mlc-ai/web-llm@0.2.89";
 
@@ -54,9 +55,18 @@ function embedQuery(text) {
     setTimeout(() => { if (pending.has(id)) { pending.delete(id); res(null); } }, 8000);
   });
 }
+let lastQv = null;
 async function search(q, k = 5) {
   const qv = embedder && verseVecs ? await embedQuery(q) : null;
+  lastQv = qv;
   return engine.rank(q, qv, k, 0.5);   // 0.5 scored best on eval/search_tests.json
+}
+async function showExtras(q) {
+  const qv = lastQv;
+  const rams = await searchRamayana(q, qv, 3);
+  $("#ram-block").hidden = !rams.length; $("#ram-list").innerHTML = ""; rams.forEach((c) => $("#ram-list").appendChild(ramCard(c)));
+  $("#lib-list").innerHTML = "";
+  if (libraryReady()) { (await searchLibrary(qv, 4, ["Scripture", "Literature", "Folklore"])).forEach((p) => $("#lib-list").appendChild(passageCard(p))); $("#lib-more").hidden = true; }
 }
 
 // ---------- rendering ----------
@@ -130,6 +140,7 @@ async function ask(q) {
     out.innerHTML = plainAnswer(q, vs).map((p) => `<p>${linkCites(p)}</p>`).join("");
   }
   box.scrollIntoView({ behavior: "smooth", block: "start" });
+  showExtras(q);
 }
 
 // ---------- AI model (WebLLM, runs in the browser on WebGPU) ----------
@@ -178,13 +189,21 @@ function speak(text, lang) {
 }
 
 // ---------- reader ----------
+const KANDAS = ["Bala", "Ayodhya", "Aranya", "Kishkindha", "Sundara", "Yuddha", "Uttara"];
 function setupReader() {
-  const sel = $("#chapter");
-  for (let c = 1; c <= 18; c++) sel.add(new Option(`Chapter ${c}`, c));
-  const draw = () => {
-    const r = $("#reader"); r.innerHTML = "";
-    VERSES.filter((v) => v.ch === +sel.value).forEach((v) => r.appendChild(verseCard(v)));
+  const sel = $("#chapter"), work = $("#work");
+  const fill = () => {
+    sel.innerHTML = "";
+    if (work.value === "gita") for (let c = 1; c <= 18; c++) sel.add(new Option(`Chapter ${c}`, c));
+    else KANDAS.forEach((k, i) => sel.add(new Option(`${k} Kanda`, i + 1)));
   };
+  const draw = async () => {
+    const r = $("#reader"); r.innerHTML = "";
+    if (work.value === "gita") VERSES.filter((v) => v.ch === +sel.value).forEach((v) => r.appendChild(verseCard(v)));
+    else (await loadRamayana()).filter((c) => c.kanda === +sel.value).forEach((c) => r.appendChild(ramCard(c)));
+  };
+  work.addEventListener("change", () => { fill(); draw(); });
+  fill();
   sel.addEventListener("change", draw);
   draw();
 }
@@ -222,5 +241,35 @@ function applyTheme(t) {
 let themeNow = (() => { try { return localStorage.getItem("theme") || "auto"; } catch (e) { return "auto"; } })();
 applyTheme(themeNow);
 $("#theme").addEventListener("click", () => { const i = THEMES.findIndex((x) => x[0] === themeNow); themeNow = THEMES[(i + 1) % 3][0]; applyTheme(themeNow); });
+
+// ---------- library ----------
+async function ensureLibrary(barSel) {
+  if (libraryReady()) return;
+  const bar = $(barSel); if (bar) bar.hidden = false;
+  await loadLibrary((f) => { if (bar) bar.firstElementChild.style.width = Math.round(f * 100) + "%"; });
+  if (bar) bar.hidden = true;
+}
+$("#lib-more").addEventListener("click", async () => {
+  $("#lib-more").textContent = "Loading the library…"; $("#lib-more").disabled = true;
+  await ensureLibrary(null); $("#lib-more").hidden = true;
+  if ($("#q").value.trim()) showExtras($("#q").value);
+});
+$("#lib-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const q = $("#lq").value.trim(); if (!q) return;
+  const out = $("#lib-results"); out.innerHTML = '<p class="loading">Searching…</p>';
+  await ensureLibrary("#lib-progress");
+  const qv = embedder ? await embedQuery(q) : null;
+  if (!qv) { out.innerHTML = "<p>The search model is still loading. Try again in a moment.</p>"; return; }
+  const cols = [...document.querySelectorAll("#lib-form input[type=checkbox]:checked")].map((x) => x.value);
+  const res = await searchLibrary(qv, 8, cols);
+  out.innerHTML = ""; res.forEach((p) => out.appendChild(passageCard(p)));
+  if (!res.length) out.innerHTML = "<p>Nothing found. Try other words.</p>";
+});
+loadLibraryMeta().then((books) => {
+  const groups = {};
+  books.forEach((b) => (groups[b.collection] ||= []).push(b));
+  $("#book-list").innerHTML = Object.entries(groups).map(([g, bs]) => `<h4>${g}</h4><ul>${bs.map((b) => `<li><a href="${b.source}" target="_blank" rel="noopener">${b.title.replace(/[<>&]/g, "")}</a> <span class="muted">${b.by.replace(/[<>&]/g, "")}</span></li>`).join("")}</ul>`).join("");
+});
 
 loadData().then(() => { setupReader(); setupMic(); loadEmbedder(); });
