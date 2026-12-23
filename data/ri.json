@@ -1,0 +1,820 @@
+{
+ "situations": [
+  {
+   "id": "overthinking",
+   "label": "overthinking",
+   "keys": [
+    "overthink",
+    "overthinking",
+    "thinking too much",
+    "think too much",
+    "replaying",
+    "replay",
+    "same thought",
+    "thoughts",
+    "cant stop thinking",
+    "mind",
+    "soch",
+    "sochta",
+    "sochti",
+    "sochte",
+    "dimag",
+    "dimaag"
+   ],
+   "mirror": [
+    "So even after you did all that, your mind still won't let it go. That is tiring, more than people realise.",
+    "You did what you could, and your head is still running at full speed. No wonder you're worn out."
+   ],
+   "why": "When something matters to us and we can't fully control it, the mind goes over it again and again. It feels like solving, but most of the time it is the same worry taking another round. It means you care. It doesn't mean something is wrong with you.",
+   "stories": [
+    "restless",
+    "arjuna"
+   ],
+   "verses": [
+    "bg.6.26",
+    "bg.6.35",
+    "bg.2.47"
+   ],
+   "steps": [
+    "Write the thought down in one line. Next to it write either 'I can do something' or 'I can't'. If you can, do only the first small piece. If you can't, close the page for tonight.",
+    "Give the worry fifteen minutes at a fixed time tomorrow. When it comes back before then, tell it: 'Not now, tomorrow at six.'"
+   ],
+   "asks": [
+    "Which one thought keeps coming back the most?",
+    "When does it get loudest, at night or during the day?"
+   ]
+  },
+  {
+   "id": "failure",
+   "label": "failing or being rejected",
+   "keys": [
+    "fail",
+    "failed",
+    "failure",
+    "rejected",
+    "rejection",
+    "reject",
+    "not selected",
+    "didnt get",
+    "didnt clear",
+    "lost my job",
+    "fired",
+    "interview",
+    "low marks",
+    "backlog",
+    "kt",
+    "fail ho",
+    "nahi hua",
+    "reject ho"
+   ],
+   "mirror": [
+    "You put real effort in and it still didn't work out. That one hurts, and you're allowed to say it hurts.",
+    "That's a hard result to get after trying that much. I'm sorry it went this way."
+   ],
+   "why": "When we work hard, we quietly start believing the result will prove who we are. Then one 'no' feels like a judgement on all of you. But a result comes from many things: your work, the timing, other people, plain luck. Only the first was in your hands.",
+   "stories": [
+    "kalam",
+    "ramanujan",
+    "nala"
+   ],
+   "verses": [
+    "bg.2.47",
+    "bg.2.48",
+    "bg.6.40"
+   ],
+   "steps": [
+    "Write two short lists: what you did well, and one thing you'd do differently. Only one. Then stop for today.",
+    "Tell one person what happened, in plain words, without making a joke of yourself."
+   ],
+   "asks": [
+    "What part of it is hurting most: the result, or what you think it says about you?",
+    "Who have you told about this so far?"
+   ]
+  },
+  {
+   "id": "exam",
+   "label": "exam and study pressure",
+   "keys": [
+    "exam",
+    "exams",
+    "study",
+    "studies",
+    "syllabus",
+    "marks",
+    "result",
+    "college",
+    "revision",
+    "padhai",
+    "padh",
+    "paper"
+   ],
+   "mirror": [
+    "That's a lot of pressure to carry around every day, especially when it feels like everyone is waiting for your result.",
+    "I get why this is sitting on your chest. Exams can make one number feel like your whole life."
+   ],
+   "why": "The mind runs ahead to the result day and lives there, while the book is open in front of you today. Fear eats the same energy you need for studying. That's why you can sit for three hours and feel like nothing went in.",
+   "stories": [
+    "ramanujan",
+    "kalam",
+    "arjuna"
+   ],
+   "verses": [
+    "bg.2.47",
+    "bg.2.40",
+    "bg.6.17"
+   ],
+   "steps": [
+    "Pick one topic. Set a timer for twenty-five minutes and keep the phone in another room. When it rings, you've done today's hardest part, which is starting.",
+    "Write down the three topics that would help you most and leave the rest of the syllabus off the page for today."
+   ],
+   "asks": [
+    "Which subject is scaring you the most right now?",
+    "How many days do you have left?"
+   ]
+  },
+  {
+   "id": "heartbreak",
+   "label": "a breakup or heartbreak",
+   "keys": [
+    "breakup",
+    "broke up",
+    "break up",
+    "heartbreak",
+    "heart broken",
+    "ex",
+    "left me",
+    "dumped",
+    "cheated",
+    "cheating",
+    "boyfriend",
+    "girlfriend",
+    "relationship",
+    "miss him",
+    "miss her",
+    "pyaar",
+    "pyar",
+    "dhokha",
+    "chhod diya",
+    "chod diya"
+   ],
+   "mirror": [
+    "Losing someone who was part of your every day is a real loss. I'm sorry. You don't have to be 'over it' just because others think it's time.",
+    "That hurts in a way that's hard to explain to anyone. You gave this person a real place in your life."
+   ],
+   "why": "You are not only missing a person. You're missing the messages, the plans and the version of you that existed with them. So the mind keeps going back to check if it could have ended another way.",
+   "stories": [
+    "damayanti",
+    "rama"
+   ],
+   "verses": [
+    "bg.2.14",
+    "bg.6.5",
+    "bg.2.56"
+   ],
+   "steps": [
+    "For today, don't check their profile. Just today. Every time you want to, message a friend or write it to me instead.",
+    "Do one normal thing with your body: bathe, eat something proper, or walk for ten minutes. Hearts heal slower on an empty stomach."
+   ],
+   "asks": [
+    "What do you miss most, the person or how you felt with them?",
+    "What do you wish you could have said?"
+   ]
+  },
+  {
+   "id": "grief",
+   "label": "losing someone",
+   "keys": [
+    "died",
+    "death",
+    "passed away",
+    "funeral",
+    "grief",
+    "grieving",
+    "lost my mother",
+    "lost my father",
+    "lost my mom",
+    "lost my dad",
+    "lost my friend",
+    "lost someone",
+    "no more",
+    "guzar",
+    "gujar gaye",
+    "chal base",
+    "maut"
+   ],
+   "mirror": [
+    "I'm so sorry. There's nothing I can say that makes this smaller, and I won't pretend there is. I'm here to listen.",
+    "I'm really sorry for your loss. You don't have to be strong with me."
+   ],
+   "why": "Grief is love that suddenly has nowhere to go. It comes in waves: fine for an hour, then a song or a smell and it's all back. That isn't you going backwards. That's how it moves.",
+   "stories": [
+    "kisa",
+    "rama"
+   ],
+   "verses": [
+    "bg.2.14",
+    "bg.2.13"
+   ],
+   "steps": [
+    "Say their name out loud today, or write down one small thing about them you never want to forget.",
+    "Let one person sit with you. They don't have to say anything useful."
+   ],
+   "asks": [
+    "Would you like to tell me about them?",
+    "What is one memory of them that still makes you smile?"
+   ]
+  },
+  {
+   "id": "anger",
+   "label": "anger",
+   "keys": [
+    "angry",
+    "anger",
+    "furious",
+    "rage",
+    "temper",
+    "shouted",
+    "yelled",
+    "irritated",
+    "gussa",
+    "chillaya",
+    "chillayi"
+   ],
+   "mirror": [
+    "You're angry, and from what you're saying, something real set it off. Let's not pretend otherwise.",
+    "That would get under anyone's skin. I can feel how much it's still burning."
+   ],
+   "why": "Anger usually stands guard in front of something softer: hurt, fear, or feeling disrespected. It arrives fast because it's trying to protect you. The trouble is, it's a good alarm and a bad driver.",
+   "stories": [
+    "lakshmana"
+   ],
+   "verses": [
+    "bg.2.63",
+    "bg.17.15",
+    "bg.16.21"
+   ],
+   "steps": [
+    "Write the message you want to send, with everything in it. Don't send it. Read it again tomorrow morning.",
+    "Before you talk to them, finish this sentence for yourself: 'I felt hurt when...' Start from there, not from what they are."
+   ],
+   "asks": [
+    "If the anger could talk, what would it say you needed?",
+    "Is it this one thing, or has it been building for a while?"
+   ]
+  },
+  {
+   "id": "lonely",
+   "label": "feeling alone",
+   "keys": [
+    "lonely",
+    "alone",
+    "no friends",
+    "nobody",
+    "no one",
+    "left out",
+    "ignored",
+    "akela",
+    "akeli",
+    "koi nahi",
+    "tanha"
+   ],
+   "mirror": [
+    "Feeling alone, even with people around, is one of the heaviest feelings there is. I'm glad you told me.",
+    "That sounds really quiet and heavy. Thank you for not keeping it only inside."
+   ],
+   "why": "When we feel left out, the mind starts telling us it's because of who we are. Then we pull back a little, people think we want space, and the distance grows. It's a loop, not a truth about you.",
+   "stories": [
+    "damayanti",
+    "hanuman"
+   ],
+   "verses": [
+    "bg.6.5",
+    "bg.9.29"
+   ],
+   "steps": [
+    "Send one small message to one person you used to be easy with. Not a big talk. Just 'this reminded me of you'.",
+    "Go somewhere with people for twenty minutes today, even a tea stall or a library. You don't have to talk to anyone."
+   ],
+   "asks": [
+    "Who was the last person you felt comfortable with?",
+    "Did something change, or has it been like this for a long time?"
+   ]
+  },
+  {
+   "id": "guilt",
+   "label": "guilt or regret",
+   "keys": [
+    "guilt",
+    "guilty",
+    "regret",
+    "my fault",
+    "mistake",
+    "ashamed",
+    "shame",
+    "sorry for what",
+    "should have",
+    "shouldnt have",
+    "galti",
+    "pachtawa",
+    "sharm"
+   ],
+   "mirror": [
+    "You're carrying something you wish you had done differently. That's heavy, and it says you have a conscience.",
+    "I can hear how hard you're being on yourself about this."
+   ],
+   "why": "Guilt is useful for about one minute, when it shows us what we care about. After that it often turns into punishing ourselves, and punishment doesn't repair anything. Repair does.",
+   "stories": [
+    "ashoka",
+    "yudhishthira"
+   ],
+   "verses": [
+    "bg.6.5",
+    "bg.9.31",
+    "bg.4.37"
+   ],
+   "steps": [
+    "Ask one question: is there someone I can say sorry to, or something I can fix? If yes, do the smallest honest version of it this week.",
+    "Write what you know now that you didn't know then. That person made the choice with less than you have today."
+   ],
+   "asks": [
+    "Is there something you can still repair, or is it more about forgiving yourself?",
+    "What would you say to a friend who had done the same thing?"
+   ]
+  },
+  {
+   "id": "fear",
+   "label": "fear and anxiety",
+   "keys": [
+    "afraid",
+    "scared",
+    "fear",
+    "anxious",
+    "anxiety",
+    "panic",
+    "nervous",
+    "worried",
+    "worry",
+    "tension",
+    "stress",
+    "stressed",
+    "darr",
+    "dar lag",
+    "ghabrahat",
+    "chinta"
+   ],
+   "mirror": [
+    "That sounds frightening, and it's tiring to stay on alert like that all day.",
+    "I can feel the worry in what you wrote. Let's slow it down together."
+   ],
+   "why": "Your body can't tell the difference between a real danger and a strong 'what if'. So your heart races for something that hasn't happened. You aren't weak. Your alarm is just very loud right now.",
+   "stories": [
+    "arjuna",
+    "gandhi"
+   ],
+   "verses": [
+    "bg.2.40",
+    "bg.2.14",
+    "bg.12.15"
+   ],
+   "steps": [
+    "Breathe out slowly, longer than you breathe in, ten times. Then tell me one thing that is actually true right now.",
+    "Write the worst case, the best case and the most likely case, one line each. Look at the third one."
+   ],
+   "asks": [
+    "What exactly is the 'what if' that scares you?",
+    "Has this feeling come before? What helped even a little that time?"
+   ]
+  },
+  {
+   "id": "decision",
+   "label": "a hard decision",
+   "keys": [
+    "decide",
+    "decision",
+    "choose",
+    "choice",
+    "confused",
+    "confusion",
+    "which one",
+    "dont know what to do",
+    "dilemma",
+    "career",
+    "samajh nahi",
+    "kya karu",
+    "kya karoon"
+   ],
+   "mirror": [
+    "You're standing between two roads and both have something to lose. No wonder you feel stuck.",
+    "That's a real decision, not a small one. It makes sense that it's going round in your head."
+   ],
+   "why": "We freeze when we look for the choice with no regret in it. Most of the time there isn't one. There's only the choice you can live with honestly, and the learning that comes after.",
+   "stories": [
+    "arjuna"
+   ],
+   "verses": [
+    "bg.18.63",
+    "bg.3.35",
+    "bg.18.48"
+   ],
+   "steps": [
+    "Imagine you chose the first option, and live with it in your head until tonight. Tomorrow, do the same with the second. Notice which day felt lighter.",
+    "Write whose voice is behind each option: yours, your family's, or fear's."
+   ],
+   "asks": [
+    "If nobody would judge you, which way would you lean?",
+    "What are you most afraid of losing?"
+   ]
+  },
+  {
+   "id": "family",
+   "label": "trouble at home",
+   "keys": [
+    "family",
+    "parents",
+    "mother",
+    "father",
+    "mom",
+    "mum",
+    "dad",
+    "papa",
+    "mummy",
+    "brother",
+    "sister",
+    "in laws",
+    "ghar",
+    "gharwale",
+    "maa"
+   ],
+   "mirror": [
+    "When it's family, it hurts in a different way, because you can't just walk away from it.",
+    "That's hard. You want them to understand you, and you also don't want to hurt them."
+   ],
+   "why": "At home, people often fight about small things when the real subject is something else: fear for you, old expectations, or not feeling respected. Both sides can love each other and still not hear each other.",
+   "stories": [
+    "dhruva",
+    "lakshmana"
+   ],
+   "verses": [
+    "bg.17.15",
+    "bg.12.13",
+    "bg.6.32"
+   ],
+   "steps": [
+    "Pick a calm time, not the middle of a fight, and say one sentence starting with 'I feel' and nothing about what they always do.",
+    "Think of what they might be afraid of underneath. You don't have to agree with it. Just name it."
+   ],
+   "asks": [
+    "What do you wish they understood about you?",
+    "Is there one person at home who listens to you a little more?"
+   ]
+  },
+  {
+   "id": "unseen",
+   "label": "not being valued",
+   "keys": [
+    "credit",
+    "unappreciated",
+    "not appreciated",
+    "taken for granted",
+    "nobody notices",
+    "no respect",
+    "insult",
+    "insulted",
+    "disrespect",
+    "humiliated",
+    "mocked",
+    "laughed at",
+    "bully",
+    "bullied",
+    "izzat",
+    "mazak"
+   ],
+   "mirror": [
+    "You gave your best and it was treated like nothing. That stings.",
+    "That was unfair to you. You're not being too sensitive."
+   ],
+   "why": "Being seen is a real need, not vanity. When the work goes unnoticed, we start wondering if the work, or we, are worth anything. But people miss things for their own reasons all the time.",
+   "stories": [
+    "savitribai",
+    "dhruva",
+    "ramanujan"
+   ],
+   "verses": [
+    "bg.2.47",
+    "bg.12.18"
+   ],
+   "steps": [
+    "Write down what you actually did, with dates. Then tell the right person about it once, calmly and clearly.",
+    "Tell someone else today that you noticed their work. It reminds you what being seen looks like."
+   ],
+   "asks": [
+    "Whose appreciation were you really hoping for?",
+    "Has this happened once, or does it keep happening?"
+   ]
+  },
+  {
+   "id": "compare",
+   "label": "comparing yourself with others",
+   "keys": [
+    "compare",
+    "comparing",
+    "comparison",
+    "jealous",
+    "jealousy",
+    "everyone else",
+    "others are",
+    "ahead of me",
+    "left behind",
+    "behind in life",
+    "instagram",
+    "linkedin",
+    "peeche",
+    "sab aage"
+   ],
+   "mirror": [
+    "Watching everyone move ahead while you feel stuck is a lonely kind of pain.",
+    "I get it. It looks like everybody got a map and you didn't."
+   ],
+   "why": "We compare our full story, with all the messy days, to one good photo from someone else's. You see their result and none of their nights. It was never a fair match.",
+   "stories": [
+    "kalam",
+    "dhruva"
+   ],
+   "verses": [
+    "bg.3.35",
+    "bg.18.47",
+    "bg.6.5"
+   ],
+   "steps": [
+    "Mute one account today that always leaves you feeling smaller. You can bring it back later.",
+    "Compare yourself with you from one year ago. Write three things that person didn't know or couldn't do."
+   ],
+   "asks": [
+    "Who is it that you compare yourself with the most?",
+    "If nobody was ahead or behind, what would you actually want?"
+   ]
+  },
+  {
+   "id": "confidence",
+   "label": "doubting yourself",
+   "keys": [
+    "not good enough",
+    "useless",
+    "worthless",
+    "no confidence",
+    "confidence",
+    "cant do anything",
+    "doubt myself",
+    "i am a failure",
+    "im a failure",
+    "stupid",
+    "loser",
+    "bekaar",
+    "kisi kaam ka nahi",
+    "kuch nahi kar"
+   ],
+   "mirror": [
+    "You're speaking about yourself in a way you'd never speak about a friend. I don't agree with it.",
+    "I'm sorry it feels like that inside right now. That voice is loud, but loud isn't the same as true."
+   ],
+   "why": "After a few hard knocks, the mind makes a shortcut: instead of 'that went badly', it says 'I am bad'. It feels like a fact because you've heard it so many times.",
+   "stories": [
+    "hanuman",
+    "gandhi",
+    "ramanujan"
+   ],
+   "verses": [
+    "bg.6.5",
+    "bg.6.6",
+    "bg.2.40"
+   ],
+   "steps": [
+    "Ask one person who knows you: 'What's one thing I'm good at?' Then don't argue with the answer.",
+    "Do one small thing you already know how to do, and finish it fully. Let today have one completed thing in it."
+   ],
+   "asks": [
+    "Whose voice does that sound like, when it says you're not enough?",
+    "When did you last feel a little proud of yourself?"
+   ]
+  },
+  {
+   "id": "tired",
+   "label": "being exhausted or unmotivated",
+   "keys": [
+    "tired",
+    "exhausted",
+    "burnout",
+    "burnt out",
+    "no motivation",
+    "unmotivated",
+    "lazy",
+    "procrastinate",
+    "procrastinating",
+    "cant start",
+    "giving up",
+    "give up",
+    "no energy",
+    "thak",
+    "thak gaya",
+    "thak gayi",
+    "mann nahi",
+    "aalas"
+   ],
+   "mirror": [
+    "You sound worn out, not lazy. Those are very different things.",
+    "You've been pushing for a long time. Of course the tank feels empty."
+   ],
+   "why": "When rest keeps getting postponed, the body takes it by force: no focus, no interest, everything feels heavy. Then we call ourselves lazy, feel worse, and get even less done.",
+   "stories": [
+    "marcus",
+    "hanuman"
+   ],
+   "verses": [
+    "bg.6.17",
+    "bg.3.8",
+    "bg.6.5"
+   ],
+   "steps": [
+    "Choose one task that takes five minutes and do only that. Then rest without guilt.",
+    "Tonight, protect your sleep like an appointment. Phone away thirty minutes before."
+   ],
+   "asks": [
+    "When did you last have a day with nothing expected from you?",
+    "Is it your body that's tired, or your heart?"
+   ]
+  },
+  {
+   "id": "money",
+   "label": "money worries",
+   "keys": [
+    "money",
+    "loan",
+    "debt",
+    "salary",
+    "rent",
+    "emi",
+    "broke",
+    "afford",
+    "unemployed",
+    "jobless",
+    "no job",
+    "paisa",
+    "paise",
+    "karz",
+    "naukri"
+   ],
+   "mirror": [
+    "Money stress follows you everywhere, even into sleep. That's a lot to hold.",
+    "That's a heavy worry, and many people hide it. I'm glad you said it."
+   ],
+   "why": "Money worry isn't only about numbers. It touches safety, respect and the people depending on you. So the mind treats every small expense like an emergency and never gets to rest.",
+   "stories": [
+    "nala",
+    "gandhi"
+   ],
+   "verses": [
+    "bg.2.14",
+    "bg.3.8",
+    "bg.6.5"
+   ],
+   "steps": [
+    "Write every amount on one page: what comes in, what must go out, what can wait. A known number is less frightening than an unknown one.",
+    "Talk to one person you trust before borrowing anywhere, especially from quick-loan apps."
+   ],
+   "asks": [
+    "What is the nearest date that's worrying you?",
+    "Does anyone at home know how heavy this has become?"
+   ]
+  }
+ ],
+ "stories": [
+  {
+   "id": "arjuna",
+   "title": "Arjuna on the battlefield",
+   "kind": "Epic: Mahabharata (Gita 1)",
+   "source": "Bhagavad Gita 1.28 to 1.47",
+   "url": "https://heritage.iitk.ac.in/gitasupersite",
+   "text": "Arjuna was one of the greatest archers alive. On the biggest day of his life his hands shook, his bow slipped and his mind started spinning. He sat down in his chariot and could not go on. Krishna did not leave him there. He stayed and talked it through with him, question by question."
+  },
+  {
+   "id": "restless",
+   "title": "Arjuna says his mind won't sit still",
+   "kind": "Epic: Mahabharata (Gita 6)",
+   "source": "Bhagavad Gita 6.33 to 6.35",
+   "url": "https://heritage.iitk.ac.in/gitasupersite",
+   "text": "Arjuna told Krishna plainly that controlling the mind felt as hard as controlling the wind. Krishna did not scold him. He agreed that the mind is restless and hard to hold, and said it gets steadier with practice. Even Arjuna needed to hear that this is normal."
+  },
+  {
+   "id": "hanuman",
+   "title": "Hanuman, sitting quietly by the sea",
+   "kind": "Epic: Ramayana",
+   "source": "Valmiki Ramayana, Kishkindha 65 to 67 (Griffith's translation)",
+   "url": "https://www.valmikiramayan.net/",
+   "text": "When someone had to leap across the ocean, everyone listed what they could do and it was not enough. Hanuman sat silent. Old Jambavan went to him and reminded him who he was and what he could do. Only then did Hanuman rise. The strength was his all along. He needed one person to remind him."
+  },
+  {
+   "id": "nala",
+   "title": "Nala, who lost everything",
+   "kind": "Epic: Mahabharata",
+   "source": "Mahabharata, Vana Parva, the story of Nala",
+   "url": "https://www.gutenberg.org/ebooks/15474",
+   "text": "King Nala lost his kingdom in a game of dice and ended up working as a charioteer under another name. In that low time he learned the very skill he had been beaten by. Later he used it to win back what he had lost. The bad chapter was real, but it was not the last one."
+  },
+  {
+   "id": "damayanti",
+   "title": "Damayanti in the forest",
+   "kind": "Epic: Mahabharata",
+   "source": "Mahabharata, Vana Parva, the story of Nala",
+   "url": "https://www.gutenberg.org/ebooks/15474",
+   "text": "Damayanti followed her husband into the forest when he had nothing left. One night he walked away while she slept. She woke up alone, cried out and asked what wrong she had done. She had done none. She grieved, and she also kept walking, one place to the next, until she reached people who cared for her."
+  },
+  {
+   "id": "yudhishthira",
+   "title": "Yudhishthira after the war",
+   "kind": "Epic: Mahabharata",
+   "source": "Mahabharata, Shanti Parva, opening sections",
+   "url": "https://www.gutenberg.org/ebooks/15476",
+   "text": "Yudhishthira won the great war and could not enjoy a single day of it. He kept thinking about the people who had died, and he wanted to give up the throne and leave. The people around him kept talking with him, and he went to Bhishma to learn. He carried his regret into ruling with more care."
+  },
+  {
+   "id": "rama",
+   "title": "Rama calling out for Sita",
+   "kind": "Epic: Ramayana",
+   "source": "Valmiki Ramayana, Aranya 61 to 63 (Griffith's translation)",
+   "url": "https://www.valmikiramayan.net/",
+   "text": "When Rama came back and found the hut empty, he did not act strong. He wept and wandered through the trees, calling for Sita as if she might be hiding there. Lakshmana stayed beside him. The epic does not treat those tears as weakness. They show how much he loved her."
+  },
+  {
+   "id": "lakshmana",
+   "title": "Lakshmana's anger",
+   "kind": "Epic: Ramayana",
+   "source": "Valmiki Ramayana, Ayodhya 23 (Griffith's translation)",
+   "url": "https://www.valmikiramayan.net/",
+   "text": "When Rama was sent to the forest, Lakshmana was furious. He breathed hard, frowned and was ready to fight everyone. His anger came from love, and the thing that made him angry really was unfair. Rama still did not let the anger choose their next step."
+  },
+  {
+   "id": "dhruva",
+   "title": "Little Dhruva",
+   "kind": "Purana story",
+   "source": "Vishnu Purana, Book 1, chapters 11 and 12",
+   "url": "https://en.wikipedia.org/wiki/Dhruva",
+   "text": "Dhruva was a small boy when his stepmother told him he did not deserve to sit on his father's lap. It hurt him badly. His own mother comforted him, and he went off to look for a place that nobody could push him out of. In the story he becomes the pole star, the one that stays fixed."
+  },
+  {
+   "id": "kisa",
+   "title": "Kisa Gotami and the mustard seed",
+   "kind": "Buddhist story",
+   "source": "The story of Kisa Gotami",
+   "url": "https://en.wikipedia.org/wiki/Kisa_Gotami",
+   "text": "Kisa Gotami lost her child and could not accept it. The Buddha asked her to bring mustard seeds from a home where nobody had ever died. She went door to door. Every house had lost someone. Her pain was still hers, but she understood she was not alone in it."
+  },
+  {
+   "id": "ramanujan",
+   "title": "Ramanujan's unanswered letters",
+   "kind": "History, 1906 to 1913",
+   "source": "Srinivasa Ramanujan's life",
+   "url": "https://en.wikipedia.org/wiki/Srinivasa_Ramanujan",
+   "text": "Ramanujan failed his college arts exam, then failed it again a year later. When he wrote to mathematicians in Cambridge, the first two sent his papers back without a comment. The third was G. H. Hardy, who saw what he was looking at. It was the same person the whole time. What changed was who was reading."
+  },
+  {
+   "id": "kalam",
+   "title": "Kalam, ninth on the list",
+   "kind": "History",
+   "source": "A. P. J. Abdul Kalam's life",
+   "url": "https://en.wikipedia.org/wiki/A._P._J._Abdul_Kalam",
+   "text": "Young Abdul Kalam dreamed of being a fighter pilot. The Air Force had eight places and he came ninth. He missed his dream by one position. He went on to become one of India's best-known scientists and then its President. That one list did not know what else he would be."
+  },
+  {
+   "id": "gandhi",
+   "title": "Gandhi, the lawyer who froze",
+   "kind": "History, 1890s",
+   "source": "M. K. Gandhi's early law practice",
+   "url": "https://en.wikipedia.org/wiki/Mahatma_Gandhi",
+   "text": "As a young lawyer in Bombay, Gandhi could not bring himself to cross-examine witnesses, and his practice there failed. He went back to Rajkot and drafted petitions to earn a living. The man who later spoke for millions once could not get his words out in one room."
+  },
+  {
+   "id": "ashoka",
+   "title": "Ashoka after Kalinga",
+   "kind": "History, 3rd century BCE",
+   "source": "Ashoka's Major Rock Edict 13",
+   "url": "https://en.wikipedia.org/wiki/Major_Rock_Edicts",
+   "text": "Emperor Ashoka won the Kalinga war, and a huge number of people were killed or taken away. He did something rare for a king. He had his remorse carved in stone for everyone to read. He could not undo it, so he put his effort into how he would rule after it."
+  },
+  {
+   "id": "marcus",
+   "title": "An emperor who didn't want to get up",
+   "kind": "History, 2nd century CE",
+   "source": "Marcus Aurelius, Meditations 5.1",
+   "url": "https://www.gutenberg.org/ebooks/2680",
+   "text": "Marcus Aurelius ruled the Roman Empire, and in his private notes he wrote to himself about mornings when he did not want to leave his warm bed. He was not writing for the public. He was just talking himself into starting the day, the way you and I do."
+  },
+  {
+   "id": "savitribai",
+   "title": "Savitribai's extra sari",
+   "kind": "History, about 1848",
+   "source": "Savitribai Phule's life",
+   "url": "https://en.wikipedia.org/wiki/Savitribai_Phule",
+   "text": "When Savitribai Phule walked to school to teach girls, people are said to have thrown stones and dung at her. She carried an extra sari, changed when she got there and taught the class. The insults told you about the people throwing them. They said nothing true about her."
+  }
+ ]
+}

@@ -211,7 +211,7 @@ function setupReader() {
 // ---------- wiring ----------
 function show(view) {
   document.querySelectorAll(".view").forEach((s) => (s.hidden = s.id !== "view-" + view));
-  document.querySelectorAll(".link").forEach((b) => b.toggleAttribute("aria-current", b.dataset.view === view));
+  document.querySelectorAll(".link").forEach((b) => b.dataset.view === view ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
 }
 document.addEventListener("click", (e) => {
   const t = e.target.closest("button"); if (!t) return;
